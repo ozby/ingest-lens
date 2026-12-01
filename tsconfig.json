@@ -27,9 +27,6 @@
       "path": "./packages/lab-core/tsconfig.json"
     },
     {
-      "path": "./packages/logger/tsconfig.json"
-    },
-    {
       "path": "./packages/test-utils/tsconfig.json"
     },
     {

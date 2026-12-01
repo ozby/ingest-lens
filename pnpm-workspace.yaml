@@ -9,7 +9,7 @@ catalog:
   # Runtime — shared across ≥2 apps
 
   # Shared UI / frontend (client + @webpresso/ui)
-  "@webpresso/ui": 0.2.2
+  "@webpresso/ui": ^0.3.3
 
   # Stryker mutation testing
   "@changesets/cli": ^2.29.5
@@ -31,7 +31,7 @@ catalog:
   # - app-config is the consumer-installed package surface
   # - runtime exposes environment tooling through its explicit env subpath
   "@webpresso/app-config": "0.5.1"
-  "@webpresso/runtime": 0.7.2
+  "@webpresso/runtime": ^1.1.4
   axios: ^1.15.2
   better-auth: ^1.6.9
   bunchee: ^6.10.0
@@ -71,8 +71,6 @@ allowBuilds:
   sharp: true
   tldjs: true
   workerd: true
-  "@webpresso/agent-vitest": true
-  "@webpresso/agent-workers-test": true
 
 overrides:
   "@commitlint/config-validator>ajv": "8.18.0"
