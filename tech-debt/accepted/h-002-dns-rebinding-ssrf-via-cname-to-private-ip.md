@@ -4,12 +4,13 @@ status: accepted
 severity: medium
 category: security
 review_cadence: quarterly
-last_reviewed: "2026-04-25"
+last_reviewed: "2026-12-02"
 created: "2026-04-25"
 linked_blueprints: []
 affected_modules:
   - apps/workers/src/lib/validate-push-endpoint.ts
   - apps/workers/src/routes/queue.ts
+  - apps/workers/src/consumers/deliveryConsumer.ts
 ---
 
 # DNS-rebinding SSRF via CNAME to private IP
@@ -47,11 +48,8 @@ Enterprise) to restrict outbound `fetch()` to an allowlist of domains.
 
 **Step 2 — In-code mitigation (partial, already shipped)**
 
-`validate-push-endpoint.ts` already blocks:
-
-- Non-https schemes
-- Bare loopback / link-local / private / multicast IPs
-- `localhost`, `*.local`, `metadata.google.internal`
+- `validatePushEndpoint` in `apps/workers/src/lib/validate-push-endpoint.ts` blocks non-https schemes, credentials in URLs, IPv4 private/loopback/link-local/`0.0.0.0/8`/CGNAT (`100.64.0.0/10`)/multicast ranges, IPv6 loopback/unspecified/link-local/ULA/multicast/IPv4-mapped literals, and `localhost`/`*.localhost`/`*.local`/`metadata.google.internal`/`metadata.azure.com`.
+- `apps/workers/src/consumers/deliveryConsumer.ts` re-validates `validatePushEndpoint(pushEndpoint)` at delivery time before `fetch()`, sets `redirect: "manual"` to block 3xx redirects to internal targets, and bounds each outbound request with `AbortSignal.timeout(10_000)`.
 
 **Step 3 — Monitoring**
 

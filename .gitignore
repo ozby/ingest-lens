@@ -35,11 +35,6 @@ Thumbs.db
 # MCP / tool session artifacts
 .playwright-mcp/
 
-# Agent/runtime surfaces are generated locally by setup tools; never commit them.
-.agent/
-.agents/
-.cursor/
-
 # Stryker incremental cache
 .stryker-incremental.json
 
@@ -66,7 +61,7 @@ apps/workers/reports/
 # Local extraction of github.com:webpresso/tooling — installed via pnpm catalog
 # git pointer; never commit a vendored copy.
 /tooling/
-.webpresso/
+.webpresso/*
 !.webpresso/secrets.config.json
 .webpresso/generated/
 .webpresso/tsconfig.typecheck.json
@@ -158,20 +153,28 @@ e2e/fixtures/smoke.html
 !.agents/plugins/
 .agents/plugins/*
 !.agents/plugins/marketplace.json
+.antigravity/
 .cursor/
+.gemini/
 .runtime/
 .opencode/
 .codex/
 _worktrees/
+.webpresso/*
+!.webpresso/secrets.config.json
 .webpresso/hooks-manifest.json
 .claude/settings.json
 .claude/settings.local.json
 .claude/agents/
+.claude/commands/
 .claude/hooks/
 .claude/rules/
 .claude/skills/
 .claude/worktrees/
 .claude/scheduled_tasks.lock
+.rulesync.tmp-*
+.*.wp-write-*-*.tmp
+.tmp-*
 .cursor/rules/
 .opencode/agents/
 .opencode/commands/

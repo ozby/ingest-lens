@@ -4,7 +4,7 @@ status: accepted
 severity: low
 category: dependency
 review_cadence: quarterly
-last_reviewed: "2026-04-25"
+last_reviewed: "2026-12-02"
 created: "2026-04-25"
 linked_blueprints: []
 affected_modules:
