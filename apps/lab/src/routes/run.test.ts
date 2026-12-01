@@ -83,7 +83,7 @@ function makeEnv(
     LAB_S1A_QUEUE: makeMockQueue(),
     LAB_S1B_QUEUE: makeMockQueue(),
     KILL_SWITCH_KV: makeMockKv(),
-    HYPERDRIVE: createMockHyperdrive(),
+    HYPERDRIVE: createMockHyperdrive() as unknown as Env["HYPERDRIVE"],
     LAB_ASSETS: makeMockFetcher(),
   };
 }

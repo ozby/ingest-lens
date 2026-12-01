@@ -106,7 +106,7 @@ describe("recordIntakeLifecycle", () => {
         contractId: "job-posting-v1",
         deliveryTargetId: "queue-1",
         deliveryTargetKind: "queue",
-        driftCategory: "exact",
+        driftCategory: "renamed_field",
         event: "suggestion.created",
         ingestStatus: "pending",
         mappingTraceId: "trace-1",

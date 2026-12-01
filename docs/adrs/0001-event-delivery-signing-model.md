@@ -5,12 +5,12 @@ last_updated: "2026-12-01"
 
 # ADR 0001: Event Delivery Signing Model
 
-- **Status:** superseded (deferred from v1 Workers cutover)
-- **Date:** 2026-04-22
+- **Status:** accepted (implemented in Workers via [`webhookSigning.ts`](../../apps/workers/src/consumers/webhookSigning.ts))
+- **Date:** 2026-04-22 (updated 2026-12-01)
 - **Decider(s):** repo owner
 
 > [!NOTE]
-> This ADR describes the legacy `apps/api-server/` design prior to the Cloudflare Workers migration. In the current Workers consumer ([`apps/workers/src/consumers/deliveryConsumer.ts`](../../apps/workers/src/consumers/deliveryConsumer.ts)), outbound webhook POSTs are sent as unsigned JSON; per-subscription HMAC signing (`X-Hub-Signature-256`) remains a planned follow-up.
+> The Workers consumer ([`deliveryConsumer.ts`](../../apps/workers/src/consumers/deliveryConsumer.ts)) signs outbound deliveries using WebCrypto HMAC-SHA256 (`X-IngestLens-Signature-256: t=<unix>,v1=<hex>`) with per-queue keys derived from `WEBHOOK_SIGNING_SECRET` via `deriveQueueSigningSecret()`, alongside `X-IngestLens-Delivery-Id` and `X-IngestLens-Timestamp`. References to `apps/api-server/` below reflect the original pre-Workers context.
 
 ## Context
 
