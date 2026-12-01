@@ -7,6 +7,8 @@ export const PREVIEW_API_SECRET_NAMES = [
   "LANGFUSE_SECRET_KEY",
 ] as const;
 
+export const OPTIONAL_PREVIEW_API_SECRET_NAMES = ["WEBHOOK_SIGNING_SECRET"] as const;
+
 export type PreviewLane = {
   lane: "preview-main" | `preview-pr-${number}`;
   prNumber?: string;

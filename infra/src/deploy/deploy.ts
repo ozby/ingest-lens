@@ -146,5 +146,20 @@ run("bun", join(infraRoot, "src", "deploy", "sync-wrangler-ids.ts"), stack);
 
 // ── Wrangler deploy ─────────────────────────────────────────────────
 run("pnpm", "--filter", "@repo/workers", "exec", "wrangler", "deploy", "--env", wranglerEnv);
+if (runtimeEnv.WEBHOOK_SIGNING_SECRET) {
+  runWithInput(
+    "pnpm",
+    runtimeEnv.WEBHOOK_SIGNING_SECRET,
+    "--filter",
+    "@repo/workers",
+    "exec",
+    "wrangler",
+    "secret",
+    "put",
+    "WEBHOOK_SIGNING_SECRET",
+    "--env",
+    wranglerEnv,
+  );
+}
 run("pnpm", "--filter", "client", `build:${clientBuildMode}`);
 run("pnpm", "--filter", "client", "exec", "wrangler", "deploy", "--env", wranglerEnv);
