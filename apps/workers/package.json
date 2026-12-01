@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "bun ./scripts/run-workers-dev.ts",
     "build": "wp exec wrangler deploy --dry-run",
-    "test": "wp test --file vitest.config.ts",
+    "test": "vitest run --config vitest.config.ts",
     "mutation": "wp test --mutation",
     "check-types": "wp typecheck",
     "lint": "wp lint"
@@ -29,6 +29,7 @@
     "@webpresso/app-config": "catalog:",
     "drizzle-kit": "catalog:workers",
     "typescript": "catalog:tooling",
+    "vitest": "catalog:tooling",
     "wrangler": "catalog:workers"
   }
 }

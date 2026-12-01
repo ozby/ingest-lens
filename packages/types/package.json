@@ -6,11 +6,10 @@
   "type": "module",
   "scripts": {
     "check-types": "wp typecheck",
-    "test": "wp test --file vitest.config.ts"
+    "test": "vitest run --config vitest.config.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "@webpresso/app-config": "catalog:",
-    "typescript": "catalog:tooling"
+    "@webpresso/app-config": "catalog:"
   }
 }
