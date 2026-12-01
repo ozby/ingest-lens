@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
@@ -21,6 +24,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Probe repository access
         id: repo
@@ -58,12 +62,15 @@ jobs:
       - name: Summarize auth preflight
         if: ${{ always() }}
         shell: bash
+        env:
+          REPO_ACCESS_OK: ${{ steps.repo.outputs.repo_access_ok }}
+          ACTION_DOWNLOADS_OK: ${{ steps.actions.outputs.action_downloads_ok }}
         run: |
           {
             echo "## Auth preflight"
             echo ""
-            echo "- repo_access_ok: ${{ steps.repo.outputs.repo_access_ok }}"
-            echo "- action_downloads_ok: ${{ steps.actions.outputs.action_downloads_ok }}"
+            echo "- repo_access_ok: ${REPO_ACCESS_OK}"
+            echo "- action_downloads_ok: ${ACTION_DOWNLOADS_OK}"
             echo ""
             echo "Remediation:"
             echo "- repo/action probe failed → fix GitHub repository/account access before rerunning CI."
@@ -71,10 +78,13 @@ jobs:
 
       - name: Enforce auth preflight
         shell: bash
+        env:
+          REPO_ACCESS_OK: ${{ steps.repo.outputs.repo_access_ok }}
+          ACTION_DOWNLOADS_OK: ${{ steps.actions.outputs.action_downloads_ok }}
         run: |
           set -euo pipefail
-          test "${{ steps.repo.outputs.repo_access_ok }}" = "true"
-          test "${{ steps.actions.outputs.action_downloads_ok }}" = "true"
+          test "${REPO_ACCESS_OK}" = "true"
+          test "${ACTION_DOWNLOADS_OK}" = "true"
 
       - uses: voidzero-dev/setup-vp@13e7afb99c66525824db54e107d667216e795d37 # v1.14.0
         with:
@@ -112,6 +122,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: voidzero-dev/setup-vp@13e7afb99c66525824db54e107d667216e795d37 # v1.14.0
         with:
           node-version: "24.16.0"
@@ -142,7 +153,7 @@ jobs:
         )
       }}
     needs: [wp-check]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     env:
@@ -151,6 +162,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
 
       - name: Probe repository access
         id: repo
@@ -257,6 +270,10 @@ jobs:
       mode: deploy
       install_command: |
         vp install --frozen-lockfile
+        if ! command -v pulumi >/dev/null 2>&1; then
+          curl -fsSL https://get.pulumi.com | sh
+          echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
+        fi
       verify_command: |
         vp run verify:secrets
         wp lint
