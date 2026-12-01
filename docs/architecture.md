@@ -147,7 +147,7 @@ flowchart TD
   P[Source payload] --> S["POST /api/intake/mapping-suggestions"]
   S --> AUTH[auth + rate-limit]
   AUTH --> SFP["shapeFingerprint(payload)"]
-  SFP -->|"matches HealStreamDO<br/>approved fingerprint<br/>(fast path, no DB write)"| FAST["normalizeWithMapping()<br/>→ publish<br/>→ Queue.send audit event"]
+  SFP -->|"matches HealStreamDO<br/>approved fingerprint<br/>(fast path, no DB attempt/AI call)"| FAST["normalizeWithMapping()<br/>→ publishToTarget()<br/>→ Queue.send audit event"]
   SFP -->|"mismatch or no revision yet"| ADP["aiMappingAdapter → Workers AI"]
   ADP -->|"confidence < 0.8<br/>or mismatch"| PR[(pending_review row)]
   PR --> REV["GET ?status=pending_review<br/>(admin UI)"]
@@ -334,4 +334,4 @@ rules live in [`lab-architecture.md`](./lab-architecture.md).
   client SDK, durable per-user cursor store, long-term archive, no.
 - **Not multi-region.** Single Postgres region.
 - **Not a global quota system.** Per-PoP token bucket only
-  ([ADR 0004](decisions/004-per-pop-rate-limiting.md)).
+  ([ADR 004](decisions/004-per-pop-rate-limiting.md)).

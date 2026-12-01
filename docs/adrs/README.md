@@ -1,6 +1,6 @@
 ---
 type: adr
-last_updated: "2026-05-23"
+last_updated: "2026-12-01"
 ---
 
 # Architecture Decision Records
@@ -43,12 +43,25 @@ include `Status`, `Context`, `Decision`, `Consequences`, and
 
 ## Index
 
-| ADR                                                 | Title                                | Status   |
-| --------------------------------------------------- | ------------------------------------ | -------- |
-| [0001](./0001-event-delivery-signing-model.md)      | Event Delivery Signing Model         | accepted |
-| [0002](./0002-pubsub-in-process-vs-durable.md)      | Pub/Sub In-Process vs. Durable Queue | accepted |
-| [0003](./0003-auth-story.md)                        | Auth Story (v1 API Keys)             | accepted |
-| [0004](./0004-ingestlens-ai-intake-architecture.md) | IngestLens AI Intake Architecture    | accepted |
+### Platform & AI intake ADRs (`docs/adrs/`)
+
+| ADR                                                 | Title                                | Status     |
+| --------------------------------------------------- | ------------------------------------ | ---------- |
+| [0001](./0001-event-delivery-signing-model.md)      | Event Delivery Signing Model         | superseded |
+| [0002](./0002-pubsub-in-process-vs-durable.md)      | Pub/Sub In-Process vs. Durable Queue | superseded |
+| [0003](./0003-auth-story.md)                        | Auth Story (v1 API Keys)             | superseded |
+| [0004](./0004-ingestlens-ai-intake-architecture.md) | IngestLens AI Intake Architecture    | accepted   |
+
+### Cloudflare Workers runtime decisions (`docs/decisions/`)
+
+| Decision                                                 | Title                                              | Status   |
+| -------------------------------------------------------- | -------------------------------------------------- | -------- |
+| [001](../decisions/001-cloudflare-workers-runtime.md)    | Cloudflare Workers as the runtime                  | accepted |
+| [002](../decisions/002-cloudflare-queues-delivery.md)    | Cloudflare Queues for webhook delivery             | accepted |
+| [003](../decisions/003-hyperdrive-connection-pooling.md) | Cloudflare Hyperdrive for Postgres pooling         | accepted |
+| [004](../decisions/004-per-pop-rate-limiting.md)         | Cloudflare Workers Rate Limiting binding (per-PoP) | accepted |
+| [005](../decisions/005-durable-objects-fan-out.md)       | Cloudflare Durable Objects for WebSocket fan-out   | accepted |
+| [006](../decisions/006-workers-assets-for-client.md)     | Cloudflare Workers + Assets for client hosting     | accepted |
 
 ## Lifecycle
 

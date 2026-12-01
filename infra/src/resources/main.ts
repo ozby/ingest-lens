@@ -9,9 +9,6 @@
  *
  * See docs/deploy-architecture.md (or the refinement commit) for rationale.
  */
-import "./exports-database";
-import "./exports-storage";
-import "./exports-queues";
 import { hyperdriveId as _hyperdriveId } from "./exports-database";
 import { kvNamespace, r2Bucket } from "./exports-storage";
 import { deliveryQueue, deliveryDlq } from "./exports-queues";

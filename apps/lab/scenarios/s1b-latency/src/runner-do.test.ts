@@ -186,4 +186,39 @@ describe("S1bRunnerDO", () => {
       }
     }
   });
+
+  it("handles fetch() routes (/start, /status, /abort) and returns 501 when paths are unwired", async () => {
+    const unwired = new S1bRunnerDO(makeDOState(), ENV);
+    const unwiredRes = await unwired.fetch(
+      new Request("https://do/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: "sess-unwired" }),
+      }),
+    );
+    expect(unwiredRes.status).toBe(501);
+    await expect(unwiredRes.json()).resolves.toMatchObject({ error: "lab_paths_not_wired" });
+
+    const wired = new S1bRunnerDO(makeDOState(), ENV, makePathFactory(3));
+    const startRes = await wired.fetch(
+      new Request("https://do/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: "sess-fetch-1" }),
+      }),
+    );
+    expect(startRes.status).toBe(200);
+    await expect(startRes.json()).resolves.toMatchObject({ status: "completed" });
+
+    const statusRes = await wired.fetch(new Request("https://do/status"));
+    expect(statusRes.status).toBe(200);
+    await expect(statusRes.json()).resolves.toMatchObject({
+      sessionId: "sess-fetch-1",
+      status: "completed",
+    });
+
+    const abortRes = await wired.fetch(new Request("https://do/abort", { method: "POST" }));
+    expect(abortRes.status).toBe(200);
+    await expect(abortRes.json()).resolves.toEqual({ ok: true });
+  });
 });

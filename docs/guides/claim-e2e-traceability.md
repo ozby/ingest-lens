@@ -1,6 +1,6 @@
 ---
 type: guide
-last_updated: "2026-05-23"
+last_updated: "2026-12-01"
 ---
 
 # Claim ↔ E2E traceability
@@ -29,7 +29,12 @@ path to executable proof.
 | Authenticated operator flows are real, not mocked.                                                             | [README](../../README.md), [Reviewer guide](../project/REVIEWER-GUIDE.md)                                                   | [`apps/e2e/journeys/auth-session.e2e.ts`](../../apps/e2e/journeys/auth-session.e2e.ts)                                                                                                                                                                                                                                 |
 | Ownership boundaries are enforced across queue, dashboard, topic, and websocket surfaces.                      | [System architecture](../system-architecture.md), [Delivery guarantees](../delivery-guarantees.md)                          | [`apps/e2e/journeys/ownership-hardening.e2e.ts`](../../apps/e2e/journeys/ownership-hardening.e2e.ts)                                                                                                                                                                                                                   |
 | Worker/runtime health is continuously provable.                                                                | [README](../../README.md), [System architecture](../system-architecture.md)                                                 | [`apps/e2e/journeys/worker-health.e2e.ts`](../../apps/e2e/journeys/worker-health.e2e.ts), [`apps/e2e/journeys/neon-branch-provider.e2e.ts`](../../apps/e2e/journeys/neon-branch-provider.e2e.ts)                                                                                                                       |
-| Delivery-path correctness and latency claims are measured empirically, not narrated.                           | [README](../../README.md), [Delivery guarantees](../delivery-guarantees.md), [Lab architecture](../lab-architecture.md)     | [`apps/lab/scenarios/s1a-correctness/test/e2e/full-run.test.ts`](../../apps/lab/scenarios/s1a-correctness/test/e2e/full-run.test.ts), [`apps/lab/scenarios/s1b-latency/test/e2e/full-run.test.ts`](../../apps/lab/scenarios/s1b-latency/test/e2e/full-run.test.ts)                                                     |
+
+## Experimental / unit-tested surfaces
+
+| Surface                                                                      | Status                                                                                                 | Docs surface                                                                                                            | Proof                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Consistency Lab (`apps/lab`) — ordering, latency, and cost-model comparisons | Simulated / unit-tested harness; live Worker path bindings and E2E suites are not yet wired (`skipIf`) | [README](../../README.md), [Delivery guarantees](../delivery-guarantees.md), [Lab architecture](../lab-architecture.md) | [`apps/lab/scenarios/s1a-correctness/src/runner-do.test.ts`](../../apps/lab/scenarios/s1a-correctness/src/runner-do.test.ts), [`apps/lab/scenarios/s1b-latency/src/runner-do.test.ts`](../../apps/lab/scenarios/s1b-latency/src/runner-do.test.ts) |
 
 ## Suite map
 

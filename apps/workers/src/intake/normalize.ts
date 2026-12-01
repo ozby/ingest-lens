@@ -101,35 +101,67 @@ export function normalizeWithMapping(input: NormalizeWithMappingInput): Record<s
   return record;
 }
 
+export interface CreateFastPathEnvelopeInput {
+  contractId: string;
+  contractVersion: string;
+  mappingVersionId: string;
+  intakeAttemptId: string;
+  mappingTraceId: string;
+  sourceKind: IntakeAttemptRecord["sourceKind"];
+  sourceFixtureId?: string;
+  sourceHash: string;
+  sourceSystem: string;
+  capturedAt: string;
+  record: Record<string, unknown>;
+}
+
 export function createNormalizedEnvelope(
   input: CreateNormalizedEnvelopeInput,
 ): NormalizedRecordEnvelope {
-  const resolvedContractId = resolveContractId(input.mappingVersion.contractId);
+  return createFastPathNormalizedEnvelope({
+    contractId: input.attempt.contractId,
+    contractVersion: input.attempt.contractVersion,
+    mappingVersionId: input.mappingVersion.mappingVersionId,
+    intakeAttemptId: input.attempt.intakeAttemptId,
+    mappingTraceId: input.attempt.mappingTraceId,
+    sourceKind: input.attempt.sourceKind,
+    sourceFixtureId: input.attempt.sourceFixtureId,
+    sourceHash: input.attempt.sourceHash,
+    sourceSystem: input.attempt.sourceSystem,
+    capturedAt: input.attempt.createdAt,
+    record: input.record,
+  });
+}
+
+export function createFastPathNormalizedEnvelope(
+  input: CreateFastPathEnvelopeInput,
+): NormalizedRecordEnvelope {
+  const resolvedContractId = resolveContractId(input.contractId);
   if (resolvedContractId === undefined) {
-    throw new Error(`Unknown contract id: ${input.mappingVersion.contractId}`);
+    throw new Error(`Unknown contract id: ${input.contractId}`);
   }
   const contract = getTargetContract(resolvedContractId);
 
-  const fixtureReference = input.attempt.sourceFixtureId
-    ? getFixtureReference(input.attempt.sourceFixtureId)
+  const fixtureReference = input.sourceFixtureId
+    ? getFixtureReference(input.sourceFixtureId)
     : undefined;
 
   return brandNormalizedEnvelope({
     eventType: "ingest.record.normalized",
     recordType: contract.targetRecordType,
     schemaVersion: "v1",
-    contractId: input.attempt.contractId,
-    contractVersion: input.attempt.contractVersion,
-    mappingVersionId: input.mappingVersion.mappingVersionId,
-    intakeAttemptId: input.attempt.intakeAttemptId,
-    mappingTraceId: input.attempt.mappingTraceId,
+    contractId: input.contractId,
+    contractVersion: input.contractVersion,
+    mappingVersionId: input.mappingVersionId,
+    intakeAttemptId: input.intakeAttemptId,
+    mappingTraceId: input.mappingTraceId,
     source: {
-      kind: input.attempt.sourceKind,
-      fixtureId: input.attempt.sourceFixtureId,
-      sourceHash: input.attempt.sourceHash,
-      sourceSystem: input.attempt.sourceSystem,
+      kind: input.sourceKind,
+      fixtureId: input.sourceFixtureId,
+      sourceHash: input.sourceHash,
+      sourceSystem: input.sourceSystem,
       sourceUrl: fixtureReference?.sourceUrl,
-      capturedAt: input.attempt.createdAt,
+      capturedAt: input.capturedAt,
     },
     record: input.record,
   });

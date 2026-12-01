@@ -1,13 +1,16 @@
 ---
 type: adr
-last_updated: "2026-04-22"
+last_updated: "2026-12-01"
 ---
 
 # ADR 0001: Event Delivery Signing Model
 
-- **Status:** accepted
+- **Status:** superseded (deferred from v1 Workers cutover)
 - **Date:** 2026-04-22
 - **Decider(s):** repo owner
+
+> [!NOTE]
+> This ADR describes the legacy `apps/api-server/` design prior to the Cloudflare Workers migration. In the current Workers consumer ([`apps/workers/src/consumers/deliveryConsumer.ts`](../../apps/workers/src/consumers/deliveryConsumer.ts)), outbound webhook POSTs are sent as unsigned JSON; per-subscription HMAC signing (`X-Hub-Signature-256`) remains a planned follow-up.
 
 ## Context
 

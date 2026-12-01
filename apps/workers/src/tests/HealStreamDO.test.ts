@@ -91,11 +91,21 @@ async function postTryHeal(
   return res.json<{ healed: boolean; suggestions?: MappingSuggestion[] }>();
 }
 
-async function getState(
-  do_: HealStreamDO,
-): Promise<{ approved: { fingerprint: string; suggestions: MappingSuggestion[] } | null }> {
+async function getState(do_: HealStreamDO): Promise<{
+  approved: {
+    fingerprint: string;
+    suggestions: MappingSuggestion[];
+    mappingVersionId?: string;
+  } | null;
+}> {
   const res = await do_.fetch(new Request("https://do/state"));
-  return res.json<{ approved: { fingerprint: string; suggestions: MappingSuggestion[] } | null }>();
+  return res.json<{
+    approved: {
+      fingerprint: string;
+      suggestions: MappingSuggestion[];
+      mappingVersionId?: string;
+    } | null;
+  }>();
 }
 
 describe("HealStreamDO", () => {
@@ -168,6 +178,7 @@ describe("HealStreamDO", () => {
       const result = await getState(healDO);
       expect(result.approved).not.toBeNull();
       expect(result.approved!.fingerprint).toBe(shapeFingerprint(payload));
+      expect(result.approved!.mappingVersionId).toBe("rev-1");
     });
   });
 });

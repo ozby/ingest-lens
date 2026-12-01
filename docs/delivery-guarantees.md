@@ -1,6 +1,6 @@
 ---
 type: system
-last_updated: "2026-04-27"
+last_updated: "2026-12-01"
 ---
 
 # Delivery Guarantees
@@ -106,8 +106,7 @@ Non-2xx responses are classified before deciding how to retry:
 
 **Why collapse permanent failures instead of acking?** Acking a permanent failure silently discards
 the message with no operator visibility. Routing to the DLQ gives operators a single place to triage
-all failed deliveries regardless of cause, filterable by the `failure_class` attribute on the DLQ
-message.
+all failed deliveries regardless of cause without burning backoff budget on misconfigured endpoints.
 
 Executable proof: [`../apps/e2e/journeys/ownership-hardening.e2e.ts`](../apps/e2e/journeys/ownership-hardening.e2e.ts), [`../apps/e2e/journeys/topic-publish-flow.e2e.ts`](../apps/e2e/journeys/topic-publish-flow.e2e.ts).
 
@@ -143,12 +142,14 @@ message to the dead-letter queue.
 the DLQ are provisioned via Pulumi (`infra/src/resources/exports-queues.ts`) so they survive
 across deployments and cannot be accidentally recreated empty by `wrangler deploy`.
 
-DLQ messages carry a `failure_class` attribute (`"permanent"` or `"transient"`) so operators can
-distinguish misconfigured endpoints (permanent) from flaky infrastructure (transient) in one place.
+Note: Cloudflare Queues `Message.retry({ delaySeconds })` schedules retry timing only and does not
+attach custom metadata attributes to DLQ messages; `failureClassifier.ts` collapses permanent `4xx`
+responses (`delaySeconds: 0`) so they exhaust `max_retries` immediately while transient failures
+back off exponentially.
 
 Operational recovery:
 
-1. Inspect the DLQ message: read `messageId`, `pushEndpoint`, and `failure_class`.
+1. Inspect the DLQ message: read `messageId`, `queueId`, and `pushEndpoint`.
 2. Investigate the root cause (downtime, auth failure, schema mismatch, etc.).
 3. Re-enqueue by calling `DELIVERY_QUEUE.send` with the same `messageId`, `queueId`, and
    `pushEndpoint`. The `attempt` field in the payload is optional and ignored — backoff restarts
@@ -170,10 +171,12 @@ Messages are written with an `expiresAt` derived from the owning queue's
 
 Retention is therefore enforced both at read time and by background deletion.
 
-## Empirical verification — Consistency Lab
+## Experimental verification — Consistency Lab
 
-The guarantees above describe the design intent. The **Consistency Lab** (`apps/lab`) provides
-empirical verification of ordering and latency across the three delivery paths:
+The guarantees above describe the shipped production runtime. The **Consistency Lab** (`apps/lab`)
+models ordering and latency tradeoffs across three delivery paths as an **experimental /
+unit-tested measurement harness** (not yet wired to live Neon/Queues/TCP `connect()` in production
+CI):
 
 | Path               | Guarantee                              | Lab measure                                    |
 | ------------------ | -------------------------------------- | ---------------------------------------------- |
@@ -181,18 +184,18 @@ empirical verification of ordering and latency across the three delivery paths:
 | **PgPolling**      | Ordered by `ORDER BY seq`; polling lag | p50/p95/p99 latency; inversion count near zero |
 | **PgDirectNotify** | Session-scoped NOTIFY order            | Inversion count; reconnect drop count          |
 
-Scenario 1a (correctness) measures how many messages arrive out-of-order relative to the send
-sequence. Scenario 1b (latency) measures end-to-end delivery time at three percentiles and
-annotates each path with a cost-per-million estimate from the pinned `PricingTable`.
+Scenario 1a (correctness) models how many messages arrive out-of-order relative to the send
+sequence. Scenario 1b (latency) computes end-to-end latency percentiles and annotates each path with
+a cost-per-million estimate from the pinned `PricingTable`.
 
 Hyperdrive does not support `LISTEN/NOTIFY` (fact-check probe p01 confirmed this — Hyperdrive
-multiplexes connections). The `PgDirectNotify` path bypasses Hyperdrive and opens a direct TCP
-connection from a Durable Object using the CF Workers `connect()` API.
+multiplexes connections). In `PgDirectNotify`, the interface models bypassing Hyperdrive via a
+direct TCP connection from a Durable Object; in v1 unit tests this connection is mocked.
 
-Results are surfaced as live SSE streams and stored in `lab.events_archive` for replay. The lab
-is gated by `KillSwitchKV` and can be disabled at runtime without a deploy.
+Results are surfaced as SSE streams and modeled for `lab.events_archive`. The lab is gated by
+`KillSwitchKV` and disabled by default (`404`).
 
-Executable proof: [`../apps/lab/scenarios/s1a-correctness/test/e2e/full-run.test.ts`](../apps/lab/scenarios/s1a-correctness/test/e2e/full-run.test.ts), [`../apps/lab/scenarios/s1b-latency/test/e2e/full-run.test.ts`](../apps/lab/scenarios/s1b-latency/test/e2e/full-run.test.ts).
+Unit-test proof: [`../apps/lab/scenarios/s1a-correctness/src/runner-do.test.ts`](../apps/lab/scenarios/s1a-correctness/src/runner-do.test.ts), [`../apps/lab/scenarios/s1b-latency/src/runner-do.test.ts`](../apps/lab/scenarios/s1b-latency/src/runner-do.test.ts) (live E2E files remain skipped until Worker bindings are wired).
 
 See [architecture.md](architecture.md) for the full Consistency Lab component breakdown.
 

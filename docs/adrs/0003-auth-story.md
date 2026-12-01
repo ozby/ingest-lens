@@ -1,13 +1,16 @@
 ---
 type: adr
-last_updated: "2026-05-23"
+last_updated: "2026-12-01"
 ---
 
 # ADR 0003: Auth Story (v1 API Keys)
 
-- **Status:** accepted
+- **Status:** superseded by Workers BetterAuth + HS256 JWT middleware
 - **Date:** 2026-04-22
 - **Decider(s):** repo owner
+
+> [!NOTE]
+> The static API-key `apps/api-server/` design below has been superseded by BetterAuth session cookies plus HMAC-SHA256 JWT bearer authentication with KV `jti` revocation in [`apps/workers/src/middleware/auth.ts`](../../apps/workers/src/middleware/auth.ts). The PBKDF2 password-storage addendum below remains active.
 
 ## Context
 

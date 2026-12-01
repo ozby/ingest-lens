@@ -16,9 +16,9 @@ IngestLens is an integration-observability application that validates incoming t
 
 ## Why use it
 
-- **Deterministic safety over AI vibes** — AI mapping proposals are contract-checked, confidence-gated, and routed to human review before promotion.
-- **Failure-path honesty** — delivery guarantees, retries, DLQ, and replay semantics are modeled as first-class product constraints, each backed by an E2E proof.
-- **Measurement over hand-waving** — a Consistency Lab compares delivery paths on correctness, latency, and operational cost rather than asserting them.
+- **Deterministic safety over AI vibes** — AI mapping proposals are contract-checked, confidence-gated, and routed to human review (or fingerprint-cached fast path) before delivery.
+- **Failure-path honesty** — delivery guarantees, retries, DLQ routing, and replay semantics are modeled as first-class product constraints, each backed by unit tests and E2E proofs.
+- **Boundary isolation** — the Consistency Lab (`apps/lab`) is isolated from production request paths as a separate unit-tested measurement harness for comparing delivery tradeoffs.
 
 ## Quick start
 
@@ -41,22 +41,22 @@ Success signal: secrets are injected and the vite-plus dev server / Cloudflare W
 Run the dev server without secret injection:
 
 ```bash
-wp run dev                :offline
+wp run dev:offline
 ```
 
 Success signal: the dev server starts without secret injection.
 
 ## Features
 
-| Feature                                                                                                                                                 | Proof                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Adaptive intake repair — detect payload drift, AI-propose mapping fixes, validate deterministically, route low-confidence to human review               | [`apps/e2e/journeys/intake-mapping-flow.e2e.ts`](apps/e2e/journeys/intake-mapping-flow.e2e.ts), [`apps/e2e/journeys/intake-heal-ui.spec.ts`](apps/e2e/journeys/intake-heal-ui.spec.ts)                                                                                                                                                                                           |
-| Delivery primitives — queues, topic fan-out, push retries/DLQ, replay-aware operator workflows                                                          | [`apps/e2e/journeys/queue-message-flow.e2e.ts`](apps/e2e/journeys/queue-message-flow.e2e.ts), [`apps/e2e/journeys/topic-publish-flow.e2e.ts`](apps/e2e/journeys/topic-publish-flow.e2e.ts)                                                                                                                                                                                       |
-| Ownership/security hardening on delivery paths                                                                                                          | [`apps/e2e/journeys/ownership-hardening.e2e.ts`](apps/e2e/journeys/ownership-hardening.e2e.ts)                                                                                                                                                                                                                                                                                   |
-| Consistency Lab — compares delivery paths for correctness, latency, operational cost                                                                    | [`apps/lab/scenarios/s1a-correctness/test/e2e/full-run.test.ts`](apps/lab/scenarios/s1a-correctness/test/e2e/full-run.test.ts), [`apps/lab/scenarios/s1b-latency/test/e2e/full-run.test.ts`](apps/lab/scenarios/s1b-latency/test/e2e/full-run.test.ts)                                                                                                                           |
-| Cloudflare Worker API + React Router/React SPA, Postgres via Hyperdrive, DELIVERY_QUEUE, Realtime Durable Objects, Workers AI mapping                   | [`apps/workers`](apps/workers), [`apps/client`](apps/client), [`docs/system-architecture.md`](docs/system-architecture.md)                                                                                                                                                                                                                                                       |
-| Canonical PR check contract — `check`, `e2e`, `architecture-drift`, `deploy-verify` — plus local GitHub Actions via `act` and Neon E2E branch lifecycle | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (wp-check, e2e, deploy-preview), [`.github/workflows/architecture-drift.yml`](.github/workflows/architecture-drift.yml), [`.github/workflows/deploy-preview.yml`](.github/workflows/deploy-preview.yml), [`.github/workflows/cleanup-stale-neon-e2e-branches.yml`](.github/workflows/cleanup-stale-neon-e2e-branches.yml) |
-| Webpresso governance — bundle-budget, catalog-drift, docs-frontmatter, blueprint-lifecycle, Lore commit trailers                                        | [`package.json`](package.json) scripts, [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                                                                                                                                                                                                                                                                                   |
+| Feature                                                                                                                                                                       | Proof                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adaptive intake repair — detect payload drift, AI-propose mapping fixes, validate deterministically, route low-confidence to human review                                     | [`apps/e2e/journeys/intake-mapping-flow.e2e.ts`](apps/e2e/journeys/intake-mapping-flow.e2e.ts), [`apps/e2e/journeys/intake-heal-ui.spec.ts`](apps/e2e/journeys/intake-heal-ui.spec.ts)                                                                                                                                                                                           |
+| Delivery primitives — queues, topic fan-out, push retries/DLQ, replay-aware operator workflows                                                                                | [`apps/e2e/journeys/queue-message-flow.e2e.ts`](apps/e2e/journeys/queue-message-flow.e2e.ts), [`apps/e2e/journeys/topic-publish-flow.e2e.ts`](apps/e2e/journeys/topic-publish-flow.e2e.ts)                                                                                                                                                                                       |
+| Ownership/security hardening on delivery paths                                                                                                                                | [`apps/e2e/journeys/ownership-hardening.e2e.ts`](apps/e2e/journeys/ownership-hardening.e2e.ts)                                                                                                                                                                                                                                                                                   |
+| Consistency Lab (experimental) — models delivery-path correctness, latency, and operational cost in an isolated Worker harness (unit-tested; live E2E bindings not yet wired) | [`apps/lab/scenarios/s1a-correctness/src/runner-do.test.ts`](apps/lab/scenarios/s1a-correctness/src/runner-do.test.ts), [`apps/lab/scenarios/s1b-latency/src/runner-do.test.ts`](apps/lab/scenarios/s1b-latency/src/runner-do.test.ts)                                                                                                                                           |
+| Cloudflare Worker API + React Router/React SPA, Postgres via Hyperdrive, DELIVERY_QUEUE, Realtime Durable Objects, Workers AI mapping                                         | [`apps/workers`](apps/workers), [`apps/client`](apps/client), [`docs/system-architecture.md`](docs/system-architecture.md)                                                                                                                                                                                                                                                       |
+| Canonical PR check contract — `check`, `e2e`, `architecture-drift`, `deploy-verify` — plus local GitHub Actions via `act` and Neon E2E branch lifecycle                       | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (wp-check, e2e, deploy-preview), [`.github/workflows/architecture-drift.yml`](.github/workflows/architecture-drift.yml), [`.github/workflows/deploy-preview.yml`](.github/workflows/deploy-preview.yml), [`.github/workflows/cleanup-stale-neon-e2e-branches.yml`](.github/workflows/cleanup-stale-neon-e2e-branches.yml) |
+| Webpresso governance — bundle-budget, catalog-drift, docs-frontmatter, blueprint-lifecycle, Lore commit trailers                                                              | [`package.json`](package.json) scripts, [`.github/workflows/ci.yml`](.github/workflows/ci.yml)                                                                                                                                                                                                                                                                                   |
 
 ## Architecture
 
@@ -87,12 +87,20 @@ Runtime helper ownership:
 
 ## Verify
 
-Fast contributor check (no secrets required):
+Fast contributor check (no secrets or `wp` CLI required):
+
+```bash
+vp check                                        # lint + format + typecheck
+python3 scripts/check_architecture_drift.py     # architecture contract & blueprint drift
+vp run build                                    # all packages build; client/worker bundles emitted
+```
+
+With `wp` installed (no secrets required):
 
 ```bash
 wp run lint          # oxlint + per-package lint
 wp run check-types   # tsc, no type errors
-wp run test          # vitest suites
+wp run test          # root & workspace tests
 ```
 
 Full maintainer check (mirrors CI; some steps need secrets / a Neon E2E branch — **maintainer-only**):

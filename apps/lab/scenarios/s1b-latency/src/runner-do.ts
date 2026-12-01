@@ -1,8 +1,9 @@
 /**
  * S1bRunnerDO — Task 3.6
  *
- * Durable Object that orchestrates the s1b-latency scenario.
- * Uses alarm-chunked execution to stay within Worker CPU budget (F-04).
+ * Durable Object that orchestrates the s1b-latency scenario via an injected
+ * `PathFactory` (unit/integration test harness in v1; live Cloudflare runtime
+ * bindings are not wired yet).
  *
  * Default mode: "sequential" — paths run one after another to avoid
  * Hyperdrive-pool contention that would contaminate p99 (F-07).
@@ -44,12 +45,43 @@ export interface PathFactory {
 
 export class S1bRunnerDO {
   private readonly state: DurableObjectState;
-  private readonly pathFactory: PathFactory;
+  private readonly pathFactory: PathFactory | undefined;
   private abortController: AbortController | null = null;
 
-  constructor(state: DurableObjectState, _env: S1bRunnerDOEnv, pathFactory: PathFactory) {
+  constructor(state: DurableObjectState, _env: S1bRunnerDOEnv, pathFactory?: PathFactory) {
     this.state = state;
     this.pathFactory = pathFactory;
+  }
+
+  async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (request.method === "POST" && url.pathname === "/start") {
+      if (this.pathFactory === undefined) {
+        return Response.json(
+          {
+            error: "lab_paths_not_wired",
+            message:
+              "S1bRunnerDO requires an injected PathFactory; live Worker path bindings are not wired in v1.",
+          },
+          { status: 501 },
+        );
+      }
+      const opts = (await request.json()) as StartOptions;
+      const result = await this.start(opts);
+      return Response.json(result);
+    }
+
+    if (request.method === "POST" && url.pathname === "/abort") {
+      await this.abort();
+      return Response.json({ ok: true });
+    }
+
+    if (request.method === "GET" && url.pathname === "/status") {
+      return Response.json(await this.getState());
+    }
+
+    return new Response("Not found", { status: 404 });
   }
 
   /**
@@ -119,6 +151,12 @@ export class S1bRunnerDO {
   }
 
   private async executeRun(runState: RunnerState, signal: AbortSignal): Promise<RunResult> {
+    if (this.pathFactory === undefined) {
+      throw new Error(
+        "lab_paths_not_wired: S1bRunnerDO requires an injected PathFactory; live Worker path bindings are not wired in v1.",
+      );
+    }
+
     const { sessionId, mode, messageCount } = runState;
 
     const cfQueuesPath = this.pathFactory.createCfQueuesPath(messageCount);
