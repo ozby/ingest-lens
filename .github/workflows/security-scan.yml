@@ -6,6 +6,9 @@ on:
     - cron: "0 3 * * *" # nightly on main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   auth-preflight:
     name: Auth preflight
@@ -16,6 +19,8 @@ jobs:
       action_downloads_ok: ${{ steps.actions.outputs.action_downloads_ok }}
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
       - name: Probe repository access
         id: repo
         shell: bash
@@ -60,6 +65,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Gitleaks
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
