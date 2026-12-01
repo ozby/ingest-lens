@@ -216,3 +216,11 @@ Your push endpoint should:
 
 4. Do **not** return `4xx` for transient failures. Any 4xx except 408, 425, and 429 is treated as
    a permanent misconfiguration and routes directly to the DLQ after exhausting `max_retries`.
+
+## Outbound push security & signing
+
+Every outbound webhook POST from `apps/workers/src/consumers/deliveryConsumer.ts` enforces:
+
+- **SSRF & redirect protection:** `validatePushEndpoint()` rejects non-`https://` schemes, `localhost` / `*.localhost` / `*.local`, cloud metadata hosts (`metadata.google.internal`, `metadata.azure.com`, `169.254.169.254`), and private/loopback/CGNAT/unspecified/multicast IPv4 & IPv6 literals both at queue creation (`POST /api/queues`) and again in the queue consumer before calling `fetch()`. Outbound requests set `redirect: "manual"` (blocking 3xx redirect bypasses) and `AbortSignal.timeout(10_000)`.
+- **Delivery & replay headers:** Every push carries `X-IngestLens-Delivery-Id` (`msg.id`) and `X-IngestLens-Timestamp` (Unix seconds).
+- **HMAC-SHA256 signature (`X-IngestLens-Signature-256`):** When `WEBHOOK_SIGNING_SECRET` is configured, `webhookSigning.ts` derives a per-queue key (`HMAC-SHA256(WEBHOOK_SIGNING_SECRET, "ingest-lens:queue:" + queueId)`) and signs `${timestamp}.${deliveryId}.${body}` as `t=${timestamp},v1=${hex}`. `verifyWebhookSignature()` enforces a 300s replay window and constant-time comparison.

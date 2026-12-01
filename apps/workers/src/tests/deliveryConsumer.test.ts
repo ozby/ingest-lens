@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Mock } from "vitest";
 import { handleDeliveryBatch } from "../consumers/deliveryConsumer";
+import { deriveQueueSigningSecret, verifyWebhookSignature } from "../consumers/webhookSigning";
 import type { DeliveryPayload } from "../db/client";
 import { buildSelectChain, buildUpdateChain, createMockEnv, mockCreateDb } from "./helpers";
 
@@ -554,5 +555,85 @@ describe("handleDeliveryBatch", () => {
 
     expect(retry).toHaveBeenCalledWith({ delaySeconds: 40 }); // BACKOFF[3], not BACKOFF[0]
     expect(ack).not.toHaveBeenCalled();
+  });
+
+  it("signs outbound webhooks with HMAC-SHA256, sets replay headers, and enforces redirect: manual", async () => {
+    setupCreateDb([mockRow]);
+    const ack = vi.fn();
+    const retry = vi.fn();
+    const env = {
+      ...createMockEnv(),
+      WEBHOOK_SIGNING_SECRET: "master-webhook-secret",
+    };
+    const msg = makeMsg(basePayload, ack, retry);
+
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200 }));
+
+    const batch = {
+      queue: "delivery-queue",
+      messages: [msg],
+      retryAll: vi.fn(),
+      ackAll: vi.fn(),
+      metadata: null,
+    } as unknown as MessageBatch<DeliveryPayload>;
+
+    await handleDeliveryBatch(batch, env);
+
+    expect(ack).toHaveBeenCalledOnce();
+    const [, init] = vi.mocked(fetch).mock.calls[0] ?? [];
+    const reqInit = init as RequestInit & { headers: Record<string, string> };
+    expect(reqInit.redirect).toBe("manual");
+    expect(reqInit.headers["X-IngestLens-Delivery-Id"]).toBe("cf-msg-id");
+    expect(reqInit.headers["X-IngestLens-Timestamp"]).toMatch(/^\d+$/);
+
+    const sigHeader = reqInit.headers["X-IngestLens-Signature-256"];
+    expect(sigHeader).toBeDefined();
+
+    const queueSecret = await deriveQueueSigningSecret("master-webhook-secret", "queue-1");
+    await expect(
+      verifyWebhookSignature({
+        secret: queueSecret,
+        deliveryId: "cf-msg-id",
+        body: reqInit.body as string,
+        signatureHeader: sigHeader!,
+      }),
+    ).resolves.toBe(true);
+  });
+
+  it("drops SSRF pushEndpoint targets at consumer time without calling fetch", async () => {
+    setupCreateDb([mockRow]);
+    const ack = vi.fn();
+    const retry = vi.fn();
+    const writeDataPoint = vi.fn();
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const env = createMockEnv(undefined, undefined, { writeDataPoint });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const msg = makeMsg(
+      { ...basePayload, pushEndpoint: "https://169.254.169.254/latest/meta-data/" },
+      ack,
+      retry,
+    );
+
+    const batch = {
+      queue: "delivery-queue",
+      messages: [msg],
+      retryAll: vi.fn(),
+      ackAll: vi.fn(),
+      metadata: null,
+    } as unknown as MessageBatch<DeliveryPayload>;
+
+    await handleDeliveryBatch(batch, env);
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(ack).toHaveBeenCalledOnce();
+    expect(retry).not.toHaveBeenCalled();
+    expect(writeDataPoint).toHaveBeenCalledWith(
+      expect.objectContaining({
+        blobs: expect.arrayContaining(["queue-1", "msg-1", "dropped"]),
+      }),
+    );
+    warnSpy.mockRestore();
   });
 });

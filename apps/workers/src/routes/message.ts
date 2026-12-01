@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
-import type { Env } from "../db/client";
+import { createDb, type Env } from "../db/client";
 import { messages, queueMetrics } from "../db/schema";
 import { serializeMessage, serializeMessages } from "./message-response";
 import { withOwnedQueue } from "./ownership";

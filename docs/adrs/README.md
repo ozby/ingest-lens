@@ -47,7 +47,7 @@ include `Status`, `Context`, `Decision`, `Consequences`, and
 
 | ADR                                                 | Title                                | Status     |
 | --------------------------------------------------- | ------------------------------------ | ---------- |
-| [0001](./0001-event-delivery-signing-model.md)      | Event Delivery Signing Model         | superseded |
+| [0001](./0001-event-delivery-signing-model.md)      | Event Delivery Signing Model         | accepted   |
 | [0002](./0002-pubsub-in-process-vs-durable.md)      | Pub/Sub In-Process vs. Durable Queue | superseded |
 | [0003](./0003-auth-story.md)                        | Auth Story (v1 API Keys)             | superseded |
 | [0004](./0004-ingestlens-ai-intake-architecture.md) | IngestLens AI Intake Architecture    | accepted   |

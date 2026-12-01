@@ -38,13 +38,13 @@ function makeEnv(kv: KVNamespace): Env {
     LAB_SESSION_SECRET: "test-secret",
     LAB_RUN_TOKEN: "test-run-token",
     NODE_ENV: "test",
-    SESSION_LOCK: createMockDurableObjectNamespace(),
-    CONCURRENCY_GAUGE: createMockDurableObjectNamespace(),
-    S1A_RUNNER: createMockDurableObjectNamespace(),
-    S1B_RUNNER: createMockDurableObjectNamespace(),
+    SESSION_LOCK: createMockDurableObjectNamespace() as unknown as Env["SESSION_LOCK"],
+    CONCURRENCY_GAUGE: createMockDurableObjectNamespace() as unknown as Env["CONCURRENCY_GAUGE"],
+    S1A_RUNNER: createMockDurableObjectNamespace() as unknown as Env["S1A_RUNNER"],
+    S1B_RUNNER: createMockDurableObjectNamespace() as unknown as Env["S1B_RUNNER"],
     LAB_S1A_QUEUE: makeMockQueue(),
     LAB_S1B_QUEUE: makeMockQueue(),
-    HYPERDRIVE: createMockHyperdrive(),
+    HYPERDRIVE: createMockHyperdrive() as unknown as Env["HYPERDRIVE"],
     LAB_ASSETS: makeMockFetcher(),
   };
 }

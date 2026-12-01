@@ -107,7 +107,7 @@ export function createMockEnv(
   healStream?: { idFromName: ReturnType<typeof vi.fn>; get: ReturnType<typeof vi.fn> },
 ): Env {
   return {
-    HYPERDRIVE: createMockHyperdrive(),
+    HYPERDRIVE: createMockHyperdrive() as unknown as Env["HYPERDRIVE"],
     DATABASE_URL: "postgresql://localhost/test",
     BETTER_AUTH_SECRET: "test-better-auth-secret-32-chars!!",
     JWT_SECRET: "test-secret",

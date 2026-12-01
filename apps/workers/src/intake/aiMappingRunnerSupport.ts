@@ -54,6 +54,8 @@ export function createWorkersStructuredRunner(env: Pick<Env, "AI">): StructuredR
       prompt: options.prompt,
       maxRetries: options.maxRetries,
       abortSignal: options.abortSignal,
+      schemaName: options.schemaName,
+      schemaDescription: options.schemaDescription,
       schema: jsonSchema(options.schema as never, {
         validate: (value) => {
           const validation = options.validate(value);
@@ -64,8 +66,6 @@ export function createWorkersStructuredRunner(env: Pick<Env, "AI">): StructuredR
                 error: new Error(validation.errors.join("; ")),
               };
         },
-        schemaName: options.schemaName,
-        schemaDescription: options.schemaDescription,
       }),
     });
 

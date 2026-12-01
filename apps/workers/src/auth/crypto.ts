@@ -18,9 +18,11 @@ export function base64UrlDecode(str: string): Uint8Array {
   return bytes;
 }
 
+export type HmacKeyUsage = "sign" | "verify";
+
 export async function importJwtHmacKey(
   secret: string,
-  usages: readonly KeyUsage[],
+  usages: readonly HmacKeyUsage[],
 ): Promise<CryptoKey> {
   const encoder = new TextEncoder();
   return crypto.subtle.importKey(

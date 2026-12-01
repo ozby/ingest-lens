@@ -101,4 +101,32 @@ describe("validatePushEndpoint", () => {
   it("accepts a public IP address", () => {
     expect(validatePushEndpoint("https://8.8.8.8/hook")).toEqual({ valid: true });
   });
+
+  it("rejects *.localhost hostnames", () => {
+    const result = validatePushEndpoint("https://app.localhost/hook");
+    expect(result.valid).toBe(false);
+  });
+
+  it("rejects hex-encoded loopback IPv4 addresses", () => {
+    const result = validatePushEndpoint("https://0x7f000001/hook");
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.reason).toMatch(/loopback/);
+  });
+
+  it("rejects 0.0.0.0 unspecified and 100.64.0.1 CGNAT IPv4 addresses", () => {
+    expect(validatePushEndpoint("https://0.0.0.0/hook").valid).toBe(false);
+    expect(validatePushEndpoint("https://100.64.0.1/hook").valid).toBe(false);
+  });
+
+  it("rejects IPv6 loopback, link-local, unique-local, and IPv4-mapped addresses", () => {
+    expect(validatePushEndpoint("https://[::1]/hook").valid).toBe(false);
+    expect(validatePushEndpoint("https://[::]/hook").valid).toBe(false);
+    expect(validatePushEndpoint("https://[fe80::1]/hook").valid).toBe(false);
+    expect(validatePushEndpoint("https://[fd00::1]/hook").valid).toBe(false);
+    expect(validatePushEndpoint("https://[::ffff:127.0.0.1]/hook").valid).toBe(false);
+  });
+
+  it("accepts a public IPv6 address", () => {
+    expect(validatePushEndpoint("https://[2606:4700:4700::1111]/hook")).toEqual({ valid: true });
+  });
 });
