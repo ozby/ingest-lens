@@ -1,12 +1,12 @@
 ---
 type: blueprint
 title: Repoint setup-wp to the public github-actions action
-status: draft
+status: archived
 complexity: S
 owner: claude
 created: "2026-07-15"
-last_updated: "2026-07-15"
-progress: "0% (drafted; implementation verified manually, pending formal task-verify)"
+last_updated: "2026-12-02"
+progress: "100% (superseded; all workflows already use public webpresso/github-actions/.github/actions/setup-wp)"
 depends_on: []
 tags: [ci, agent-kit]
 ---
