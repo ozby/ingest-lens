@@ -8,6 +8,7 @@ import process from "node:process";
 
 import {
   DEPLOY_DOMAIN,
+  OPTIONAL_PREVIEW_API_SECRET_NAMES,
   PREVIEW_API_SECRET_NAMES,
   type PreviewLane,
   resolvePreviewLane,
@@ -145,10 +146,14 @@ function putWorkerSecrets(
   vpCommand: string,
   repoRoot: string,
   env: NodeJS.ProcessEnv,
+  options: { optional?: boolean } = {},
 ): void {
   for (const secretName of secretNames) {
     const secretValue = env[secretName];
     if (!secretValue) {
+      if (options.optional) {
+        continue;
+      }
       throw new Error(`Preview deploy is missing required Worker secret: ${secretName}`);
     }
     runWithInput(
@@ -423,6 +428,14 @@ async function deployPreview(): Promise<void> {
       vpCommand,
       repoRoot,
       runtimeEnv,
+    );
+    putWorkerSecrets(
+      lane.apiWorkerName,
+      [...OPTIONAL_PREVIEW_API_SECRET_NAMES],
+      vpCommand,
+      repoRoot,
+      runtimeEnv,
+      { optional: true },
     );
 
     runInherit(
