@@ -20,6 +20,9 @@ on:
           - deploy
           - destroy
 
+permissions:
+  contents: read
+
 concurrency:
   group: ingest-lens-preview-${{ github.event.pull_request.number || github.ref_name || inputs.lane }}
   cancel-in-progress: true
@@ -85,6 +88,10 @@ jobs:
       mode: deploy
       install_command: |
         vp install --frozen-lockfile
+        if ! command -v pulumi >/dev/null 2>&1; then
+          curl -fsSL https://get.pulumi.com | sh
+          echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
+        fi
       verify_command: |
         vp run verify:secrets
         wp lint
@@ -126,6 +133,10 @@ jobs:
       mode: destroy
       install_command: |
         vp install --frozen-lockfile
+        if ! command -v pulumi >/dev/null 2>&1; then
+          curl -fsSL https://get.pulumi.com | sh
+          echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
+        fi
       verify_command: ":"
       deploy_command: ":"
       destroy_command: bun infra/src/deploy/deploy-preview.ts --lane ${{ needs.resolve.outputs.dashed_lane }} --destroy

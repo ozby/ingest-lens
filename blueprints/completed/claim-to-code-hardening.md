@@ -1,6 +1,6 @@
 ---
 type: blueprint
-title: Principal-grade claim-to-code hardening and docs convergence
+title: Claim-to-code hardening and docs convergence
 status: completed
 complexity: M
 created: "2026-12-01"
@@ -15,7 +15,7 @@ tags:
   - architecture
 ---
 
-# Principal-grade claim-to-code hardening and docs convergence
+# Claim-to-code hardening and docs convergence
 
 **Goal:** Eliminate claim-vs-code discrepancies across the Worker intake fast-path, Consistency Lab DO contracts, ADRs, delivery guarantees, `VISION.md`, `README.md`, and local verification scripts.
 
@@ -115,8 +115,42 @@ Open PR #76 (`chore/contract-convergence`) owns `package.json`, workspace `packa
 **Lane:** verification
 **Files:**
 
-- `blueprints/completed/principal-hardening-truthfulness.md`
+- `blueprints/completed/claim-to-code-hardening.md`
 
 **Acceptance:**
 
 - [x] `vp fmt`, `vp check`, `vp run build`, `python3 scripts/check_architecture_drift.py`, workspace unit tests, `docs-frontmatter`, `blueprint-lifecycle`, and `catalog-drift` audits pass.
+
+## Trust Dossier
+
+### Readiness Verdict
+
+- promotion-ready: true
+- unresolved-count: 0
+- verified-at: 2026-12-01T16:52:00.000Z
+- trust-gate-version: v1
+
+### Material Claims
+
+| ID  | Claim                                                                                                                  | Evidence                                             |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| C1  | Adaptive intake fast-path builds `NormalizedRecordEnvelope` and delivers via `publishToTarget()`.                      | repo:apps/workers/src/routes/intake.ts               |
+| C2  | `S1bRunnerDO` exposes `fetch()` (`/start`, `/abort`, `/status`) and returns `501` when runtime bindings are absent.    | repo:apps/lab/scenarios/s1b-latency/src/runner-do.ts |
+| C3  | ADRs, `docs/delivery-guarantees.md`, `docs/lab-architecture.md`, `VISION.md`, and `README.md` align with shipped code. | repo:docs/delivery-guarantees.md                     |
+
+### Material Decisions
+
+| ID  | Decision               | Chosen option                                                   | Rejected alternatives                            | Rationale                                                  |
+| --- | ---------------------- | --------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| D1  | Consistency Lab status | Scope as an experimental/unit-tested harness in docs and README | Claiming live E2E proof while specs were skipped | Docs must match executable proof until bindings are wired. |
+
+### Promotion Gates
+
+| Gate | Command                   | Expected outcome | Last result |
+| ---- | ------------------------- | ---------------- | ----------- |
+| Lint | wp lint                   | pass             | pass        |
+| Docs | wp audit docs-frontmatter | pass             | pass        |
+
+### Residual Unknowns
+
+None.

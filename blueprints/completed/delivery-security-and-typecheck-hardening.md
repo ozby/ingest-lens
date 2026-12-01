@@ -1,6 +1,6 @@
 ---
 type: blueprint
-title: Principal SOTA delivery security and zero-error TypeScript hardening
+title: Delivery security and zero-error TypeScript hardening
 status: completed
 complexity: S
 created: "2026-12-01"
@@ -15,7 +15,7 @@ tags:
   - hardening
 ---
 
-# Principal SOTA delivery security and zero-error TypeScript hardening
+# Delivery security and zero-error TypeScript hardening
 
 **Goal:** Eliminate the 5 pre-existing TypeScript diagnostics in `@repo/workers` and harden outbound webhook delivery with IPv6/CGNAT SSRF validation, `redirect: "manual"`, bounded 10s timeouts, and WebCrypto HMAC-SHA256 signing.
 
@@ -89,9 +89,43 @@ Open PR #76 (`chore/contract-convergence`) owns `package.json`, workspace `packa
 - `docs/adrs/0001-event-delivery-signing-model.md`
 - `docs/adrs/README.md`
 - `docs/delivery-guarantees.md`
-- `blueprints/completed/principal-sota-delivery-hardening.md`
+- `blueprints/completed/delivery-security-and-typecheck-hardening.md`
 
 **Acceptance:**
 
 - [x] ADR 0001 and `docs/delivery-guarantees.md` accurately document the shipped WebCrypto HMAC signing, headers, timeout, and SSRF defense-in-depth.
 - [x] `vp check`, `vp run build`, `check_architecture_drift.py`, `wp audit`, and all workspace tests pass.
+
+## Trust Dossier
+
+### Readiness Verdict
+
+- promotion-ready: true
+- unresolved-count: 0
+- verified-at: 2026-12-01T16:52:00.000Z
+- trust-gate-version: v1
+
+### Material Claims
+
+| ID  | Claim                                                                                                                 | Evidence                                            |
+| --- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| C1  | All 8 workspace packages pass `wp typecheck` with zero diagnostics.                                                   | repo:apps/workers/src/routes/message.ts             |
+| C2  | `validatePushEndpoint()` blocks IPv6 private/loopback/link-local/ULA/IPv4-mapped, `0.0.0.0/8`, and CGNAT literals.    | repo:apps/workers/src/lib/validate-push-endpoint.ts |
+| C3  | `deliveryConsumer.ts` enforces SSRF re-validation, `redirect: "manual"`, 10s timeout, and WebCrypto HMAC-SHA256 sign. | repo:apps/workers/src/consumers/deliveryConsumer.ts |
+
+### Material Decisions
+
+| ID  | Decision                 | Chosen option                                                                        | Rejected alternatives                            | Rationale                                                            |
+| --- | ------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------- |
+| D1  | Per-queue signing secret | Derive deterministically from `WEBHOOK_SIGNING_SECRET` via HMAC-SHA256 per `queueId` | Adding a plaintext per-queue secret column in DB | Provides per-queue key isolation without a schema migration or leaks |
+
+### Promotion Gates
+
+| Gate | Command                   | Expected outcome | Last result |
+| ---- | ------------------------- | ---------------- | ----------- |
+| Docs | wp audit docs-frontmatter | pass             | pass        |
+| Lint | wp lint                   | pass             | pass        |
+
+### Residual Unknowns
+
+None.

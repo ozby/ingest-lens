@@ -49,6 +49,10 @@ jobs:
     with:
       install_command: |
         vp install --frozen-lockfile
+        if ! command -v pulumi >/dev/null 2>&1; then
+          curl -fsSL https://get.pulumi.com | sh
+          echo "$HOME/.pulumi/bin" >> "$GITHUB_PATH"
+        fi
       verify_command: |
         vp run verify:secrets
         wp lint
