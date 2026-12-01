@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "wp test --file vitest.config.ts",
+    "test": "vitest run --config vitest.config.ts",
     "check-types": "wp typecheck"
   },
   "dependencies": {

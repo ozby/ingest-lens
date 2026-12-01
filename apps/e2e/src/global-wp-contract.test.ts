@@ -18,7 +18,7 @@ describe("global wp contract", () => {
 
     expect(packageJson.devDependencies?.["@webpresso/app-config"]).toBe("catalog:");
     expect(packageJson.devDependencies?.["@webpresso/agent-kit"]).toBeUndefined();
-    expect(packageJson.scripts?.["setup:agent"]).toBeUndefined();
+    expect(packageJson.scripts?.["setup:agent"]).toBe("wp setup");
     expect(packageJson.scripts?.postinstall).toBeUndefined();
     expect(JSON.stringify(packageJson.scripts ?? {})).not.toContain("run-webpresso-cli");
     expect(readFileSync(resolve(REPO_ROOT, "pnpm-workspace.yaml"), "utf8")).not.toContain(
@@ -26,8 +26,9 @@ describe("global wp contract", () => {
     );
   });
 
-  it("does not keep a project-local OpenCode surface", () => {
-    expect(() => readFileSync(resolve(REPO_ROOT, "opencode.json"), "utf8")).toThrow();
+  it("keeps the generated OpenCode plugin surface on global @webpresso/opencode-plugin", () => {
+    const opencodeConfig = readJson<{ plugin?: string[] }>("opencode.json");
+    expect(opencodeConfig.plugin).toContain("@webpresso/opencode-plugin");
   });
 
   it("keeps contributor-facing entrypoints on the global wp surface", () => {
