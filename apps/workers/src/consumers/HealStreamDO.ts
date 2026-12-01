@@ -21,6 +21,7 @@ type HealEvent =
 interface ApprovedState {
   fingerprint: string;
   suggestions: MappingSuggestion[];
+  mappingVersionId?: string;
 }
 
 interface PendingHealState {
@@ -173,7 +174,11 @@ export class HealStreamDO implements DurableObject {
 
     // Already matches current approved state — no-op (race between getState() and tryHeal())
     if (this.approved && this.approved.fingerprint === newFingerprint) {
-      return Response.json({ healed: false, suggestions: this.approved.suggestions });
+      return Response.json({
+        healed: false,
+        suggestions: this.approved.suggestions,
+        mappingVersionId: this.approved.mappingVersionId,
+      });
     }
 
     if (this.pending && this.pending.fingerprint === newFingerprint) {
@@ -223,6 +228,7 @@ export class HealStreamDO implements DurableObject {
     this.approved = {
       fingerprint: body.payloadFingerprint,
       suggestions: body.suggestions,
+      mappingVersionId: body.mappingVersionId,
     };
     this.pending = null;
     await this.state.storage.put(STORAGE_KEY, JSON.stringify(this.approved));
@@ -293,6 +299,7 @@ export class HealStreamDO implements DurableObject {
     this.approved = {
       fingerprint: previousRevision.shapeFingerprint ?? "",
       suggestions: previousRevision.suggestions,
+      mappingVersionId: rollbackId,
     };
     this.pending = null;
     await this.state.storage.put(STORAGE_KEY, JSON.stringify(this.approved));

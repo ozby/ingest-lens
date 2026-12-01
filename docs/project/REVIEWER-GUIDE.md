@@ -1,6 +1,6 @@
 ---
 type: guide
-last_updated: "2026-06-05"
+last_updated: "2026-12-01"
 ---
 
 # Reviewer guide
@@ -14,7 +14,7 @@ The most useful questions to bring to it are:
 2. **Are the tradeoffs documented, not implied?**  
    The architecture, ADRs, and guarantees docs describe what the system optimizes for and what it intentionally does not promise.
 3. **Does the repo prove engineering judgment, not just throughput?**  
-   The consistency lab, Worker tests, and blueprint/ADR surfaces are meant to show measurement, verification, and architectural restraint.
+   Worker unit/integration tests, E2E journeys, ADRs, and blueprint surfaces show verification and architectural restraint, while clearly separating shipped E2E-proven features from experimental harnesses (`apps/lab`).
 
 For a direct doc-to-proof map, use the [claim ↔ E2E traceability guide](../guides/claim-e2e-traceability.md).
 
@@ -33,7 +33,7 @@ Focus on:
 - Worker API as the central request/runtime boundary
 - Postgres + Hyperdrive as the durable data plane
 - Queues and Durable Objects as operational/runtime coordination tools
-- the Consistency Lab as a **measurement harness**, not part of the main production path
+- the Consistency Lab as an **experimental / unit-tested measurement harness**, separate from the main production path
 
 ### 3) Where does the “AI” story stay honest?
 

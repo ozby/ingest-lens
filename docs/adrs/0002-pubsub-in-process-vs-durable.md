@@ -1,13 +1,16 @@
 ---
 type: adr
-last_updated: "2026-05-23"
+last_updated: "2026-12-01"
 ---
 
 # ADR 0002: Pub/Sub In-Process vs. Durable Queue
 
-- **Status:** accepted
+- **Status:** superseded by [ADR 002 (Cloudflare Queues)](../decisions/002-cloudflare-queues-delivery.md)
 - **Date:** 2026-04-22
 - **Decider(s):** repo owner
+
+> [!NOTE]
+> This ADR describes the legacy `apps/api-server/` v1 decision to dispatch webhooks in-process. The shipped Cloudflare Workers runtime replaces that design with durable Postgres outbox persistence, Cloudflare Queues (`DELIVERY_QUEUE`), and `FOR UPDATE SKIP LOCKED` pull leases — see [`docs/decisions/002-cloudflare-queues-delivery.md`](../decisions/002-cloudflare-queues-delivery.md) and [`docs/delivery-guarantees.md`](../delivery-guarantees.md).
 
 ## Context
 

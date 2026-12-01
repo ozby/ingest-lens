@@ -735,12 +735,12 @@ describe("auto-heal fast path", () => {
       attempts: [],
       mappingVersions: [],
       messages: [],
-      queues: [],
+      queues: [testQueue],
       topics: [],
     };
     vi.mocked(createDb).mockReturnValue(createFakeDb(state) as never);
 
-    await app.fetch(
+    const response = await app.fetch(
       post(
         "/api/intake/mapping-suggestions",
         {
@@ -751,11 +751,92 @@ describe("auto-heal fast path", () => {
         },
         AUTH_HEADER,
       ),
-      createMockEnv(undefined, undefined, undefined, undefined, undefined, undefined, healStream),
+      createMockEnv(
+        deliveryQueue,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        healStream,
+      ),
     );
 
-    // Critical assertion: LLM was never invoked on the fast path.
+    expect(response.status).toBe(200);
+    // Critical assertion: LLM was never invoked on the fast path, and the normalized record was persisted & dispatched.
     expect(vi.mocked(suggestMappings)).not.toHaveBeenCalled();
+    expect(state.messages).toHaveLength(1);
+    expect(state.messages[0]?.data).toMatchObject({
+      eventType: "ingest.record.normalized",
+      contractId: "employee-v1",
+      record: { first_name: "Alice" },
+    });
+    expect(deliveryQueue.send).toHaveBeenCalled();
+  });
+
+  it("rejects fast-path requests targeting a missing or unowned queue", async () => {
+    bypassAuth(vi.mocked(authenticate));
+
+    const testPayload = { first_name: "Alice" };
+    const healStream = createMockHealStream({
+      approved: {
+        fingerprint: shapeFingerprint(testPayload),
+        mappingVersionId: "rev-fast-1",
+        suggestions: [
+          {
+            id: "suggestion-heal-1",
+            sourcePath: "/first_name",
+            targetField: "first_name",
+            transformKind: "copy",
+            confidence: 1,
+            explanation: "Direct field match.",
+            evidenceSample: "Alice",
+            deterministicValidation: {
+              isValid: true,
+              validatedAt: "2026-01-01T00:00:00.000Z",
+              errors: [],
+            },
+            reviewStatus: "pending",
+            replayStatus: "not_requested",
+          },
+        ],
+      },
+    });
+
+    const state: FakeDbState = {
+      attempts: [],
+      mappingVersions: [],
+      messages: [],
+      queues: [],
+      topics: [],
+    };
+    vi.mocked(createDb).mockReturnValue(createFakeDb(state) as never);
+
+    const response = await app.fetch(
+      post(
+        "/api/intake/mapping-suggestions",
+        {
+          contractId: "employee-v1",
+          payload: testPayload,
+          queueId: "queue-1",
+          sourceSystem: "test",
+        },
+        AUTH_HEADER,
+      ),
+      createMockEnv(
+        deliveryQueue,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        healStream,
+      ),
+    );
+
+    expect(response.status).toBe(404);
+    expect(state.messages).toHaveLength(0);
+    expect(deliveryQueue.send).not.toHaveBeenCalled();
   });
 
   it("still succeeds when the fast-path intake audit queue binding is absent", async () => {
@@ -792,7 +873,7 @@ describe("auto-heal fast path", () => {
       attempts: [],
       mappingVersions: [],
       messages: [],
-      queues: [],
+      queues: [{ ...testQueue, pushEndpoint: null }],
       topics: [],
     };
     vi.mocked(createDb).mockReturnValue(createFakeDb(state) as never);

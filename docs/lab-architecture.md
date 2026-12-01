@@ -1,14 +1,14 @@
 ---
 type: system
-last_updated: "2026-05-22"
+last_updated: "2026-12-01"
 ---
 
 # Consistency Lab Architecture
 
-The Consistency Lab (`apps/lab`) is a separate Worker used to measure ordering,
-latency, and operational cost across multiple delivery paths. It is isolated
-from the main production request path and only shares the underlying Neon
-project through the `lab.*` schema boundary.
+The Consistency Lab (`apps/lab`) is a separate **experimental / unit-tested** Worker surface used to model ordering, latency, and operational cost across multiple delivery paths. It is isolated from the main production request path and only shares the underlying Neon project schema boundary (`lab.*`).
+
+> [!NOTE]
+> **v1 implementation status:** `SessionLock`, `LabConcurrencyGauge`, `KillSwitchKV`, route handlers (`apps/lab/src/routes/`), and scenario DO state machines (`S1aRunnerDO`, `S1bRunnerDO`) are implemented and unit-tested. Live Worker path execution (`S1aRunnerDO.sendBatch` / `S1bRunnerDO` runtime `PathFactory` bindings), direct TCP `connect()` (`createMockPgDirectConnection`), and `CostEstimatorCron`'s Analytics Engine query (`return 0` fallback in `apps/lab/src/index.ts`) remain simulated/unwired in v1; live E2E tests are skipped until those bindings are wired.
 
 Top-level production topology lives in
 [`system-architecture.md`](./system-architecture.md). Core runtime request and
@@ -57,13 +57,13 @@ flowchart LR
 - **Telemetry path**: scenario events are batched into SSE for the browser and
   archived in `lab.events_archive`.
 - **Cron controls**: heartbeat traffic and cost estimation run on the Lab
-  Worker schedule; the cost estimator can auto-disable the surface when the
-  budget ceiling is exceeded.
+  Worker schedule; in v1 `CostEstimatorCron` uses a safe `0`-counter fallback
+  until Analytics Engine read queries are wired.
 
 ## Operational details
 
-- `PgDirectNotify` uses Workers `connect()` from a DO because Hyperdrive does
-  not support `LISTEN/NOTIFY`.
+- `PgDirectNotify` models bypassing Hyperdrive via Workers `connect()` from a
+  DO (in v1 unit tests, `createMockPgDirectConnection` mocks the TCP socket).
 - `scripts/check-lab-migrations.ts` rejects migrations that touch `public.*`
   from the Lab surface.
 - Admin bypass actions write `lab.heartbeat_audit` rows with constant-time

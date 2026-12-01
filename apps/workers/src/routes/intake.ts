@@ -14,7 +14,11 @@ import { authenticate, type AuthVariables } from "../middleware/auth";
 import { rateLimiter } from "../middleware/rateLimiter";
 import { DEFAULT_MAPPING_PROMPT_VERSION, suggestMappings } from "../intake/aiMappingAdapter";
 import { validateIntakeRequest, defaultHashPayload } from "../intake/validateIntakeRequest";
-import { createNormalizedEnvelope, normalizeWithMapping } from "../intake/normalize";
+import {
+  createFastPathNormalizedEnvelope,
+  createNormalizedEnvelope,
+  normalizeWithMapping,
+} from "../intake/normalize";
 import { buildIntakeLifecycleEvent, recordIntakeLifecycle } from "../telemetry";
 import { requireOwnedQueue, requireOwnedTopic } from "./ownership";
 import { getFixtureReference } from "../intake/contracts";
@@ -507,6 +511,15 @@ async function loadAttemptForOwner(
   return row;
 }
 
+class TargetAccessError extends Error {
+  constructor(
+    message: string,
+    readonly response: Response,
+  ) {
+    super(message);
+  }
+}
+
 async function publishQueueTarget(
   c: AppContext,
   db: ReturnType<typeof createDb>,
@@ -523,7 +536,7 @@ async function publishQueueTarget(
     db,
   );
   if (queue instanceof Response) {
-    throw new Error("Queue target is unavailable for approval.");
+    throw new TargetAccessError("Queue target is unavailable for approval.", queue);
   }
 
   const created = await createAndDispatchQueueMessage(c.env, db, queue, envelope, null, {
@@ -553,7 +566,7 @@ async function publishTopicTarget(
     db,
   );
   if (topic instanceof Response) {
-    throw new Error("Topic target is unavailable for approval.");
+    throw new TargetAccessError("Topic target is unavailable for approval.", topic);
   }
 
   if (topic.subscribedQueues.length === 0) {
@@ -863,7 +876,11 @@ async function tryHealPath(
 
     if (!healRes.ok) return null;
 
-    const healResult = await healRes.json<{ healed: boolean; suggestions: MappingSuggestion[] }>();
+    const healResult = await healRes.json<{
+      healed: boolean;
+      suggestions: MappingSuggestion[];
+      mappingVersionId?: string;
+    }>();
 
     if (!healResult.healed) {
       // Race: fingerprint matched in DO between getState() and tryHeal() — use cached suggestions
@@ -871,7 +888,20 @@ async function tryHealPath(
         payload: value.payload,
         suggestions: healResult.suggestions,
       });
-      return c.json({ status: "success", data: { normalized, fastPath: true } });
+      const published = await publishFastPathRecord(
+        c,
+        value,
+        normalized,
+        healResult.mappingVersionId,
+        mapped.batch.mappingTraceId,
+      );
+      if ("errorResponse" in published) {
+        return published.errorResponse;
+      }
+      return c.json({
+        status: "success",
+        data: { normalized, normalizedRecord: published.normalizedRecord, fastPath: true },
+      });
     }
 
     healReserved = true;
@@ -955,6 +985,58 @@ function resolveAutoHealThreshold(env: Env): number {
   return Number.isFinite(rawThreshold) ? rawThreshold : 0.8;
 }
 
+async function publishFastPathRecord(
+  c: AppContext,
+  value: ValidatedIntakeValue,
+  normalized: Record<string, unknown>,
+  mappingVersionId?: string,
+  mappingTraceId: string = crypto.randomUUID(),
+): Promise<
+  | { normalizedRecord: ReturnType<typeof createFastPathNormalizedEnvelope> }
+  | { errorResponse: Response }
+> {
+  const normalizedRecord = createFastPathNormalizedEnvelope({
+    contractId: value.contract.id,
+    contractVersion: value.contract.version,
+    mappingVersionId: mappingVersionId ?? "fast-path",
+    intakeAttemptId: "fast-path",
+    mappingTraceId,
+    sourceKind: value.sourceKind,
+    sourceFixtureId: value.sourceFixture?.id,
+    sourceHash: value.sourceHash,
+    sourceSystem: value.sourceSystem,
+    capturedAt: new Date().toISOString(),
+    record: normalized,
+  });
+
+  try {
+    const db = createDb(c.env);
+    await publishToTarget(
+      c,
+      db,
+      normalizedRecord as unknown as Record<string, unknown>,
+      value.deliveryTarget,
+      null,
+    );
+  } catch (error) {
+    if (error instanceof TargetAccessError) {
+      return { errorResponse: error.response };
+    }
+    return {
+      errorResponse: c.json(
+        {
+          status: "error",
+          message: error instanceof Error ? error.message : "Publish failed",
+          data: { normalizedRecord },
+        },
+        502,
+      ),
+    };
+  }
+
+  return { normalizedRecord };
+}
+
 async function tryFastPathResponse(
   c: AppContext,
   value: ValidatedIntakeValue,
@@ -964,7 +1046,11 @@ async function tryFastPathResponse(
   const stateRes = await healDO.fetch("https://do/state");
   const currentState = stateRes.ok
     ? await stateRes.json<{
-        approved: { fingerprint: string; suggestions: MappingSuggestion[] } | null;
+        approved: {
+          fingerprint: string;
+          suggestions: MappingSuggestion[];
+          mappingVersionId?: string;
+        } | null;
       }>()
     : { approved: null };
 
@@ -976,6 +1062,16 @@ async function tryFastPathResponse(
     payload: value.payload,
     suggestions: currentState.approved.suggestions,
   });
+  const published = await publishFastPathRecord(
+    c,
+    value,
+    normalized,
+    currentState.approved.mappingVersionId,
+  );
+  if ("errorResponse" in published) {
+    return published.errorResponse;
+  }
+
   try {
     await c.env.DELIVERY_QUEUE?.send?.({
       type: "intake_audit",
@@ -989,7 +1085,10 @@ async function tryFastPathResponse(
     console.warn("Failed to enqueue intake audit event for fast-path request", error);
   }
 
-  return c.json({ status: "success", data: { normalized, fastPath: true } });
+  return c.json({
+    status: "success",
+    data: { normalized, normalizedRecord: published.normalizedRecord, fastPath: true },
+  });
 }
 
 async function recordPromptTracing(

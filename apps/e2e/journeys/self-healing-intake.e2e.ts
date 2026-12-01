@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getE2EBaseUrlOrThrow } from "../src/journeys/env";
-import { patchJson, postJson } from "../src/journeys/http";
+import { getJson, patchJson, postJson } from "../src/journeys/http";
 import type { ApiError, ApiSuccess, AuthResponse } from "../src/journeys/types";
 
 const baseUrl = getE2EBaseUrlOrThrow("apps/e2e/journeys/self-healing-intake.e2e.ts");
@@ -443,9 +443,18 @@ describe("self-healing adaptive intake", () => {
     expect([200, 201]).toContain(second.response.status);
     expect(second.body.status).toBe("success");
 
-    // When fast path fires, fastPath must strictly be true (not truthy — pinned contract)
+    // When fast path fires, fastPath must strictly be true and the normalized record must be delivered to the target queue.
     if (second.body.data.fastPath !== undefined) {
       expect(second.body.data.fastPath).toBe(true);
+      const delivered = await getJson<
+        ApiSuccess<{ messages: Array<{ data: { eventType?: string } }> }>
+      >(baseUrl, `/api/messages/${queueId}`, token);
+      expect(delivered.response.status).toBe(200);
+      expect(
+        delivered.body.data.messages.some(
+          (message) => message.data.eventType === "ingest.record.normalized",
+        ),
+      ).toBe(true);
     }
   });
 
