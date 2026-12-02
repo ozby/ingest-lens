@@ -14,9 +14,9 @@ catalog:
   # Stryker mutation testing
   "@changesets/cli": ^2.29.5
   "@playwright/test": ^1.60.0
-  "@stryker-mutator/core": ^9.6.1
-  "@stryker-mutator/typescript-checker": ^9.6.1
-  "@stryker-mutator/vitest-runner": ^9.6.1
+  "@stryker-mutator/core": ^10.1.1
+  "@stryker-mutator/typescript-checker": ^10.1.1
+  "@stryker-mutator/vitest-runner": ^10.1.1
 
   # Shared dev types
   "@types/node": ^25.6.0
@@ -30,7 +30,7 @@ catalog:
   # Webpresso package-source split:
   # - app-config is the consumer-installed package surface
   # - runtime exposes environment tooling through its explicit env subpath
-  "@webpresso/app-config": "0.5.1"
+  "@webpresso/app-config": "0.7.0"
   "@webpresso/runtime": ^1.1.4
   axios: ^1.15.2
   better-auth: ^1.6.9
@@ -44,17 +44,17 @@ catalog:
   tailwindcss: ^4.2.4
 
   # Task runner
-  vite-plus: ^0.2.1
+  vite-plus: ^1.8.0
   tsx: ^4.22.4
 
 catalogs:
   tooling:
     typescript: 7.0.2
-    vite: ^8.1.5
-    vitest: ^4.1.12
+    vite: ~8.2.6
+    vitest: ^5.1.2
 
   workers:
-    "@cloudflare/vitest-pool-workers": ^0.23.0
+    "@cloudflare/vitest-plugin": ^1.10.2
     "@cloudflare/workers-types": ^4.20260423.1
     drizzle-kit: ^0.31.10
     drizzle-orm: ^0.45.2

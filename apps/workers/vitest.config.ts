@@ -1,4 +1,4 @@
-import { cloudflareTest } from "@cloudflare/vitest-pool-workers";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { workersConfig } from "@webpresso/app-config/vitest/workers";
 import { mergeConfig } from "vite-plus/test/config";
 

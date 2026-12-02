@@ -281,7 +281,7 @@ pnpm catalog:check                       # no drift
 
 1. **Technology claims — accurate.** `apps/workers/src/tests/helpers.ts` exists (confirmed)
    and contains inline mock factories: `createMockEnv`, Hyperdrive (`null as unknown as
-Env["HYPERDRIVE"]`), DO namespace, and execution context stand-ins. The
+   Env["HYPERDRIVE"]`), DO namespace, and execution context stand-ins. The
    `@webpresso/agent-workers-test` package exists at `/Users/ozby/repos/webpresso/workers-test-kit/`
    and exports all claimed symbols (`createMockEnv`, `createMockHyperdrive`,
    `createMockDurableObjectNamespace`, `createMockExecutionContext`,

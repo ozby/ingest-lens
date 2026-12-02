@@ -58,7 +58,7 @@ Cloudflare Pages is not used.
 
 - Single `wrangler.toml` convention across the entire repo — both Workers are
   configured, deployed, and rolled back with the same tooling (`wrangler deploy
---env <env>`).
+  --env <env>`).
 - Pure-static mode (no `main`) means zero cold-start concern and zero Worker CPU
   cost for serving HTML/JS/CSS assets.
 - `not_found_handling = "single-page-application"` provides native SPA fallback

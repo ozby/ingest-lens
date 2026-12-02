@@ -26,7 +26,7 @@ GitHub org.
   (per this workspace's cross-repo docs, the primary reference consumer of
   the webpresso framework/agent-kit tooling). Every CI run currently fails at
   "Set up job" with `Unable to resolve action 'webpresso/agent-kit', not
-found`, because that action lives in a private repo this repo's GitHub org
+  found`, because that action lives in a private repo this repo's GitHub org
   cannot access.
 - **Consuming surface:** This repo's own `.github/workflows/*.yml` — every PR
   to this repo, regardless of what it changes.

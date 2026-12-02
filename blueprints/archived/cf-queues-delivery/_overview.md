@@ -153,7 +153,7 @@ Add Cloudflare Queue bindings and define the shared `DeliveryPayload` type.
    [[queues.producers]]
    binding = "DELIVERY_QUEUE"
    queue = "delivery-queue"
-
+   
    [[queues.consumers]]
    queue = "delivery-queue"
    max_batch_size = 10

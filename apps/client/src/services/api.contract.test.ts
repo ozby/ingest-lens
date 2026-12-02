@@ -69,7 +69,10 @@ describe("api service contracts", () => {
   });
 
   it("keeps toast ownership in the default app-facing service wrapper", async () => {
-    const onRejected = axiosMocks.responseUse.mock.calls[0]?.[1];
+    vi.resetModules();
+    await import("./api");
+
+    const onRejected = axiosMocks.responseUse.mock.calls.at(-1)?.[1];
     const error = {
       response: {
         data: {

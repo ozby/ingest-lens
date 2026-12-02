@@ -34,12 +34,12 @@ the built SPA with native SPA-fallback routing, atomic custom-domain + DNS
   `apps/client/` has no deploy target. CF's own docs now position Workers
   - Assets as the canonical SPA deploy path — Pages is maintenance-mode.
     Probe `p04` (this repo) confirmed the `[assets] directory / binding /
-not_found_handling` config shape. Adopting it now keeps the deploy
+    not_found_handling` config shape. Adopting it now keeps the deploy
     pipeline single-tool (wrangler) and matches the existing `[env.dev]` /
     `[env.prd]` pattern the API just shipped on.
 - **Scope:** Add `apps/client/wrangler.toml` with `name = "ingest-lens-client"`,
   per-env `[env.dev] / [env.prd]` blocks setting `routes = [{ pattern =
-"dev.ingest-lens.ozby.dev", custom_domain = true }]` (prd: `ingest-lens.ozby.dev`) and an
+  "dev.ingest-lens.ozby.dev", custom_domain = true }]` (prd: `ingest-lens.ozby.dev`) and an
   `[assets]` binding pointing at `./dist` with SPA fallback. Extend
   `infra/src/deploy/deploy.ts` to sequence a client build + deploy after
   the API deploy, or introduce `infra/src/deploy/client-deploy.ts` as a
@@ -52,7 +52,7 @@ not_found_handling` config shape. Adopting it now keeps the deploy
   valuable blueprint (`client-route-code-splitting`) whose premise we
   reframe rather than remove.
 - **Primary success metric:** After `pnpm --filter client build && pnpm
---filter @repo/client-worker exec wrangler deploy --env dev`, the URL
+  --filter @repo/client-worker exec wrangler deploy --env dev`, the URL
   `https://dev.ingest-lens.ozby.dev` returns the SPA index, deep links such as
   `https://dev.ingest-lens.ozby.dev/queues/abc` return `index.html` with HTTP 200
   (SPA fallback), static assets are served with long-lived cache headers

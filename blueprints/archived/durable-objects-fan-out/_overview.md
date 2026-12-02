@@ -194,7 +194,7 @@ Register the DO class in `wrangler.toml` and extend the Worker `Env` type.
    [[durable_objects.bindings]]
    name = "TOPIC_ROOMS"
    class_name = "TopicRoom"
-
+   
    [[migrations]]
    tag = "topic-room-v1"
    new_sqlite_classes = ["TopicRoom"]
