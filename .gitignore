@@ -63,6 +63,7 @@ apps/workers/reports/
 /tooling/
 .webpresso/*
 !.webpresso/secrets.config.json
+!.webpresso/merge-queue.json
 .webpresso/generated/
 .webpresso/tsconfig.typecheck.json
 
@@ -162,6 +163,7 @@ e2e/fixtures/smoke.html
 _worktrees/
 .webpresso/*
 !.webpresso/secrets.config.json
+!.webpresso/merge-queue.json
 .webpresso/hooks-manifest.json
 .claude/settings.json
 .claude/settings.local.json

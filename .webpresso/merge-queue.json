@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "endpoint": "https://merge-queue.webpresso.ai",
+  "baseBranch": "main",
+  "queueLabel": "merge-queue",
+  "batchSize": 1,
+  "requiredChecks": ["wp-check"],
+  "repoId": 950092008
+}
