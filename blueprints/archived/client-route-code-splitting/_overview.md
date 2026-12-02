@@ -267,7 +267,7 @@ assumptions. (F1, F4, F8)
 **Steps (TDD):**
 
 1. Confirm the installed `@webpresso/agent-kit` exposes `ak audit
-bundle-budget` and `@webpresso/agent-kit/vite`; if not, refresh the local
+   bundle-budget` and `@webpresso/agent-kit/vite`; if not, refresh the local
    Agent Kit pack from `~/repos/webpresso/packages/cli/agent-kit` before wiring
    this repo.
 2. Add root script:

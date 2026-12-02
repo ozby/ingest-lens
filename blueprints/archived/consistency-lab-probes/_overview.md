@@ -60,7 +60,7 @@ corrected claims.
 ## Planning Summary
 
 - **Why now:** The refined blueprints in `consistency-lab-{core, 01a, 01b,
-shell, ops}` rest on 10 external technology claims surfaced by Phase 1
+  shell, ops}` rest on 10 external technology claims surfaced by Phase 1
   fact-check agents. Agents cited sources but no one fetched them + ran
   code. This blueprint closes that gap by writing probes that _produce the
   claim's expected behavior_ — if the probe passes, the claim is real

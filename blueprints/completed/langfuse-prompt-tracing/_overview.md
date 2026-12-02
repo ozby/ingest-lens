@@ -40,7 +40,7 @@ Analytics Engine telemetry or deterministic test runner.
   `LANGFUSE_HOST`. This blueprint adopts `LANGFUSE_PUBLIC_KEY`,
   `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`.
 - **Prompt strategy:** Use `langfuse.prompt.get("payload-mapper", { label:
-"production", cacheTtlSeconds: 60, fallback })`. Langfuse already provides
+  "production", cacheTtlSeconds: 60, fallback })`. Langfuse already provides
   client-side caching and optional fallback, so no repo-local `Map` cache is
   needed.
 - **Tracing strategy:** Build one manual OTLP generation span for the primary
