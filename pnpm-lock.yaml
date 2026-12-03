@@ -102,8 +102,8 @@ catalogs:
       specifier: ^0.45.2
       version: 0.45.2
     hono:
-      specifier: ^4.12.14
-      version: 4.12.14
+      specifier: ^4.13.16
+      version: 4.13.23
     postgres:
       specifier: ^3.4.9
       version: 3.4.9
@@ -297,7 +297,7 @@ importers:
         version: 1.13.0
       '@webpresso/runtime':
         specifier: 'catalog:'
-        version: 1.1.4(better-auth@1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))))(hono@4.12.15)(i18next@25.10.10(typescript@7.0.2))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(react@19.2.5)
+        version: 1.1.4(better-auth@1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))))(hono@4.13.23)(i18next@25.10.10(typescript@7.0.2))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(react@19.2.5)
     devDependencies:
       '@playwright/test':
         specifier: 'catalog:'
@@ -328,7 +328,7 @@ importers:
         version: link:scenarios/s1b-latency
       hono:
         specifier: catalog:workers
-        version: 4.12.14
+        version: 4.13.23
     devDependencies:
       '@cloudflare/workers-types':
         specifier: catalog:workers
@@ -406,7 +406,7 @@ importers:
         version: 0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9)
       hono:
         specifier: catalog:workers
-        version: 4.12.14
+        version: 4.13.23
       postgres:
         specifier: catalog:workers
         version: 3.4.9
@@ -452,7 +452,7 @@ importers:
         version: link:../packages/wrangler-sync
       '@webpresso/runtime':
         specifier: 'catalog:'
-        version: 1.1.4(better-auth@1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))))(hono@4.12.15)(i18next@25.10.10(typescript@7.0.2))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(react@19.2.5)
+        version: 1.1.4(better-auth@1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))))(hono@4.13.23)(i18next@25.10.10(typescript@7.0.2))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(react@19.2.5)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -1131,11 +1131,11 @@ packages:
 
   '@esbuild-kit/core-utils@3.3.2':
     resolution: {integrity: sha512-sPRAnw9CdSsRmEtnsl2WXWdyquogVpB3yZ3dgwJfe8zrOzTsV7cJvmwrKVa+0ma5BoiGJ+BoqkMvawbayKUsqQ==}
-    deprecated: 'Merged into tsx: https://tsx.is'
+    deprecated: 'Merged into tsx: https://tsx.hirok.io'
 
   '@esbuild-kit/esm-loader@2.6.5':
     resolution: {integrity: sha512-FxEMIkJKnodyA1OaCUoEvbYRkoZlLZ4d/eXFu9Fh8CbBBgP5EmZxrfTRyN0qpXZ4vOvqnE5YdRdcrmUUXuU+dA==}
-    deprecated: 'Merged into tsx: https://tsx.is'
+    deprecated: 'Merged into tsx: https://tsx.hirok.io'
 
   '@esbuild/aix-ppc64@0.25.12':
     resolution: {integrity: sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==}
@@ -2271,6 +2271,7 @@ packages:
   '@opentelemetry/propagator-jaeger@1.30.1':
     resolution: {integrity: sha512-Pj/BfnYEKIOImirH76M4hDaBSx6HyZ2CXUqk+Kj02m6BB80c/yo4BdWkn/1gDFfU+YPY+bPR2U0DKBfdxCKwmg==}
     engines: {node: '>=14'}
+    deprecated: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
@@ -2295,12 +2296,14 @@ packages:
   '@opentelemetry/sdk-trace-base@1.30.1':
     resolution: {integrity: sha512-jVPgBbH1gCy2Lb7X0AVQ8XAfgg0pJ4nvl8/IiQA6nxOsPvS+0zMJaFSs2ltXe0J6C8dqjcnpyqINDJmU30+uOg==}
     engines: {node: '>=14'}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
   '@opentelemetry/sdk-trace-node@1.30.1':
     resolution: {integrity: sha512-cBjYOINt1JxXdpw1e5MlHmFRc5fgj4GW/86vsKFxJCJ8AL4PdVtYH41gWwl4qd4uQjqEL1oJVrXkSy5cnduAnQ==}
     engines: {node: '>=14'}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
@@ -3664,6 +3667,7 @@ packages:
   '@secretlint/secretlint-rule-preset-recommend@9.3.4':
     resolution: {integrity: sha512-RvzrLNN2A0B2bYQgRSRjh2dkdaIDuhXjj4SO5bElK1iBtJNiD6VBTxSSY1P3hXYaBeva7MEF+q1PZ3cCL8XYOA==}
     engines: {node: ^14.13.1 || >=16.0.0}
+    deprecated: Built into secretlint v14 and later. Remove this package; the rule id still works. https://github.com/secretlint/secretlint/blob/HEAD/docs/rules/preset-recommend.md
 
   '@secretlint/source-creator@9.3.4':
     resolution: {integrity: sha512-I9ZA1gm9HJNaAhZiQdInY9VM04VTAGDV4bappVbEJzMUDnK/LTbYqfQ88RPqgCGCqa6ee8c0/j5Bn7ypweouIw==}
@@ -5939,7 +5943,7 @@ packages:
   git-raw-commits@4.0.0:
     resolution: {integrity: sha512-ICsMM1Wk8xSGMowkOmPrzo2Fgmfo4bMHLNX6ytHjajRJUqvHOw/TFapQ+QG75c3X/tTDDhOSRPGC52dDbNM8FQ==}
     engines: {node: '>=16'}
-    deprecated: This package is no longer maintained. For the JavaScript API, please use @conventional-changelog/git-client instead.
+    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
     hasBin: true
 
   gitdiff-parser@0.3.1:
@@ -5999,12 +6003,12 @@ packages:
     resolution: {integrity: sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==}
     engines: {node: '>= 0.4'}
 
-  hono@4.12.14:
-    resolution: {integrity: sha512-am5zfg3yu6sqn5yjKBNqhnTX7Cv+m00ox+7jbaKkrLMRJ4rAdldd1xPd/JzbBWspqaQv6RSTrgFN95EsfhC+7w==}
-    engines: {node: '>=16.9.0'}
-
   hono@4.12.15:
     resolution: {integrity: sha512-qM0jDhFEaCBb4TxoW7f53Qrpv9RBiayUHo0S52JudprkhvpjIrGoU1mnnr29Fvd1U335ZFPZQY1wlkqgfGXyLg==}
+    engines: {node: '>=16.9.0'}
+
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   hosted-git-info@7.0.2:
@@ -8248,6 +8252,9 @@ packages:
 
   workers-ai-provider@3.1.12:
     resolution: {integrity: sha512-L11DDxFtMb1o1pB1FEh/zEahp7imnh3zCA/0YJLnbd1ezYfPydCCcZbsun8MyeKmFXZP54syUfD9FiBt0ijRSQ==}
+    deprecated: |-
+      Deprecated. Use createAI from agents/models/ai-sdk, or
+       ai-search-provider for AI Search: https://developers.cloudflare.com/agents/models/ai-sdk/
     peerDependencies:
       '@ai-sdk/provider': ^3.0.0
       ai: ^6.0.0
@@ -12710,7 +12717,7 @@ snapshots:
 
   '@webpresso/app-core@0.3.0': {}
 
-  '@webpresso/runtime@1.1.4(better-auth@1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))))(hono@4.12.15)(i18next@25.10.10(typescript@7.0.2))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(react@19.2.5)':
+  '@webpresso/runtime@1.1.4(better-auth@1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))))(hono@4.13.23)(i18next@25.10.10(typescript@7.0.2))(react-i18next@16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(react@19.2.5)':
     dependencies:
       '@clack/prompts': 1.7.0
       execa: 9.6.1
@@ -12718,7 +12725,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       better-auth: 1.6.9(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@4.20260423.1)(@opentelemetry/api@1.9.0)(kysely@0.28.17)(postgres@3.4.9))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(vitest@5.1.2(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(@vitest/browser-preview@5.1.1(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4))(vitest@5.1.2))(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@8.2.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.22.4)))
-      hono: 4.12.15
+      hono: 4.13.23
       i18next: 25.10.10(typescript@7.0.2)
       react: 19.2.5
       react-i18next: 16.6.6(i18next@25.10.10(typescript@7.0.2))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2)
@@ -13955,9 +13962,9 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.12.14: {}
-
   hono@4.12.15: {}
+
+  hono@4.13.23: {}
 
   hosted-git-info@7.0.2:
     dependencies:
