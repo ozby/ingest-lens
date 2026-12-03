@@ -21,7 +21,7 @@ env:
 
 jobs:
   release:
-    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2156940d104951bc670dd7ead271166b820503a5
+    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@4e166b1106f74d9de3923c83ff691ae6ad822a8b
     with:
       install_command: |
         vp install --frozen-lockfile
