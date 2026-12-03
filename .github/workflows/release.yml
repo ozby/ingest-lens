@@ -21,18 +21,14 @@ env:
 
 jobs:
   release:
-    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@dc1c6dffb15480eca28846bf27370105d345511f
+    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2156940d104951bc670dd7ead271166b820503a5
     with:
       install_command: |
         vp install --frozen-lockfile
       version_command: vp run version
       publish_command: vp run release:publish
       runner: ubuntu-latest
-      github_app_id: ${{ vars.MERGE_QUEUE_GH_APP_ID }}
       merge_queue_url: "https://merge-queue.webpresso.ai"
-    secrets:
-      github_app_private_key: ${{ secrets.MERGE_QUEUE_GH_APP_PRIVATE_KEY }}
-      merge_queue_token: ${{ secrets.MERGE_QUEUE_ADMIN_TOKEN }}
 
   # GitHub Actions does not support referencing a reusable-workflow job's
   # outputs directly in a second reusable-workflow job's `with:` or `if:`.
