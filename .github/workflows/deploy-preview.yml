@@ -95,6 +95,7 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
+        wp lint
         vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
         vp run test
         wp audit cloudflare-deploy-contract
