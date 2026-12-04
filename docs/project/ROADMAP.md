@@ -7,7 +7,7 @@ last_updated: "2026-05-23"
 
 Current as of: 2026-05-23
 
-Vision and public positioning live in [`docs/research/product/VISION.md`](../research/product/VISION.md);
+Vision and public positioning live in [`VISION.md`](../../VISION.md);
 this file is execution sequencing only. The system-level mermaid view of
 what has shipped lives in
 [`docs/system-architecture.md`](../system-architecture.md).
@@ -104,7 +104,7 @@ follow-on candidates are:
 - Use pinned public fixtures by default; optional live public ATS
   fetches must be allowlisted, cached, and disabled by default.
 - No paid SaaS dependency and no full connector marketplace.
-- Treat `docs/research/product/VISION.md` as the product source of
+- Treat `VISION.md` (repo root) as the product source of
   truth and `docs/research/2026-04-24-messy-hr-ats-data-demo-sources.md`
   as the messy-data research source.
 - Public-package isolation: extracted `@webpresso/*` deps must remain
