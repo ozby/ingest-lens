@@ -7,6 +7,10 @@ last_updated: "2026-04-22"
 
 Date: 2026-04-22
 
+> Historical record: this migration landed on `vite-plus` 0.1.19. The workspace
+> now pins `^1.8.0` in `pnpm-workspace.yaml`; the pre-1.0 notes below describe
+> the original cut, not the current pin.
+
 ## What changed
 
 | Before                                 | After                                 |
