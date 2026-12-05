@@ -31,6 +31,7 @@ jobs:
   resolve:
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.ref != 'changeset-release/main' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       lane: ${{ steps.resolve.outputs.lane }}
       dashed_lane: ${{ steps.resolve.outputs.dashed_lane }}
@@ -82,7 +83,7 @@ jobs:
       # permissions block REPLACES defaults, so omitting it fails the entire
       # caller at startup before any job is scheduled.
       checks: read
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2003ca953f336efb779165f748e1ad8408565428
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: deploy
@@ -95,7 +96,7 @@ jobs:
       verify_command: |
         vp run verify:secrets
         wp lint
-        wp typecheck
+        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-preview.ts --lane ${{ needs.resolve.outputs.dashed_lane }}
@@ -127,7 +128,7 @@ jobs:
     concurrency:
       group: ingest-lens-preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2003ca953f336efb779165f748e1ad8408565428
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: destroy

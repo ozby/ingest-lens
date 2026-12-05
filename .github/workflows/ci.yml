@@ -20,10 +20,14 @@ jobs:
   wp-check:
     name: wp-check
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     outputs:
       docs_only: ${{ steps.changes.outputs.docs_only }}
     steps:
-      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -116,16 +120,17 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2003ca953f336efb779165f748e1ad8408565428
+      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
         with:
-          version: "0.0.6"
+          version: "0.0.27"
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: vp install --frozen-lockfile
       - run: vp check
-      - run: wp typecheck
+      - name: Typecheck workspace packages via wp typecheck
+        run: vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
       - name: Run wp audit guardrails
         continue-on-error: true
         run: wp audit guardrails
@@ -143,8 +148,12 @@ jobs:
   mutation:
     if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Version Packages') && !startsWith(github.ref, 'refs/heads/wp-queue/') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -153,9 +162,9 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2003ca953f336efb779165f748e1ad8408565428
+      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
         with:
-          version: "0.0.6"
+          version: "0.0.27"
           package-root: true
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: vp install --frozen-lockfile
@@ -182,13 +191,16 @@ jobs:
     needs: [wp-check]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
 
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       CI_SECRET_PROVIDER_TOKEN: ${{ secrets.CI_SECRET_PROVIDER_TOKEN_PREVIEW }}
 
     steps:
-      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -213,7 +225,7 @@ jobs:
         run: |
           set -euo pipefail
           urls=(
-            "https://api.github.com/repos/actions/checkout/tarball/93cb6efe18208431cddfb8368fd83d5badbf9bfd"
+            "https://api.github.com/repos/actions/checkout/tarball/3d3c42e5aac5ba805825da76410c181273ba90b1"
             "https://api.github.com/repos/actions/setup-node/tarball/v6"
             "https://api.github.com/repos/oven-sh/setup-bun/tarball/v2"
           )
@@ -254,9 +266,9 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2003ca953f336efb779165f748e1ad8408565428
+      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
         with:
-          version: "0.0.6"
+          version: "0.0.27"
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
@@ -265,7 +277,7 @@ jobs:
       - run: vp install --frozen-lockfile
 
       - name: Install Doppler CLI
-        uses: DopplerHQ/cli-action@cdd4670c26c06688d7afe8ff3b76b1cac918f4da # v4
+        uses: DopplerHQ/cli-action@4819d808ab99e5cde19a0637a16536a4038fad73 # v4.0.1
 
       - name: Install Playwright browsers
         run: vp exec playwright install --with-deps chromium
@@ -291,7 +303,7 @@ jobs:
     concurrency:
       group: ingest-lens-preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2003ca953f336efb779165f748e1ad8408565428
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       lane: preview_pr_${{ github.event.pull_request.number }}
       mode: deploy
@@ -303,8 +315,7 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        wp lint
-        wp typecheck
+        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-preview.ts --lane preview-pr-${{ github.event.pull_request.number }}

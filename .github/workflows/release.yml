@@ -8,12 +8,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: write
-  pull-requests: write
-  packages: write
-  id-token: write
-  checks: read
+# No workflow-wide token scopes. Each job grants only the exact permissions
+# required by its called reusable workflow; `gate` runs with zero write/OIDC scopes.
+permissions: {}
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -21,7 +18,13 @@ env:
 
 jobs:
   release:
-    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@4e166b1106f74d9de3923c83ff691ae6ad822a8b
+    permissions:
+      contents: write
+      pull-requests: write
+      packages: write
+      id-token: write
+      checks: read
+    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       install_command: |
         vp install --frozen-lockfile
@@ -37,6 +40,7 @@ jobs:
   gate:
     needs: release
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       should_deploy: ${{ needs.release.outputs.should_deploy }}
       release_version: ${{ needs.release.outputs.release_version }}
@@ -46,7 +50,12 @@ jobs:
   deploy:
     needs: gate
     if: ${{ needs.gate.outputs.should_deploy == 'true' }}
-    uses: webpresso/github-actions/.github/workflows/cloudflare-production.yml@2003ca953f336efb779165f748e1ad8408565428
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+      checks: read
+    uses: webpresso/github-actions/.github/workflows/cloudflare-production.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       install_command: |
         vp install --frozen-lockfile
@@ -56,8 +65,7 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        wp lint
-        wp typecheck
+        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-production.ts --release-version "${RELEASE_VERSION}"
