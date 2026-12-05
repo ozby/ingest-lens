@@ -23,7 +23,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
     outputs:
       docs_only: ${{ steps.changes.outputs.docs_only }}
     steps:
@@ -120,9 +119,10 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
+      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
         with:
           version: "0.0.27"
+          auth: none
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
@@ -151,7 +151,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -162,9 +161,10 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
+      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
         with:
           version: "0.0.27"
+          auth: none
           package-root: true
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: vp install --frozen-lockfile
@@ -193,7 +193,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
 
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -266,9 +265,10 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
+      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
         with:
           version: "0.0.27"
+          auth: none
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
@@ -303,10 +303,12 @@ jobs:
     concurrency:
       group: ingest-lens-preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2de1dae83d418c14741b430ae37523629032ce1d
     with:
       lane: preview_pr_${{ github.event.pull_request.number }}
       mode: deploy
+      wp_version: "0.0.27"
+      wp_auth: none
       install_command: |
         vp install --frozen-lockfile
         if ! command -v pulumi >/dev/null 2>&1; then
