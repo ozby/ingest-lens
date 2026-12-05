@@ -24,7 +24,7 @@ jobs:
       packages: write
       id-token: write
       checks: read
-    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@04ab217ab57b74e872a8ec4062bfdbd50f68e8b4
+    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       install_command: |
         vp install --frozen-lockfile
@@ -55,7 +55,7 @@ jobs:
       packages: read
       id-token: write
       checks: read
-    uses: webpresso/github-actions/.github/workflows/cloudflare-production.yml@04ab217ab57b74e872a8ec4062bfdbd50f68e8b4
+    uses: webpresso/github-actions/.github/workflows/cloudflare-production.yml@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
     with:
       install_command: |
         vp install --frozen-lockfile

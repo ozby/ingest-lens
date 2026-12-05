@@ -104,9 +104,9 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@04ab217ab57b74e872a8ec4062bfdbd50f68e8b4
+      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
         with:
-          version: "0.0.23"
+          version: "0.0.27"
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
