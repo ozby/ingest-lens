@@ -34,6 +34,9 @@ jobs:
     if: ${{ needs.secrets-ready.outputs.has_preview_token == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
 
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"

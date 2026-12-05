@@ -21,6 +21,9 @@ jobs:
     name: wp-check
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     outputs:
       docs_only: ${{ steps.changes.outputs.docs_only }}
     steps:
@@ -146,6 +149,9 @@ jobs:
     if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Version Packages') && !startsWith(github.ref, 'refs/heads/wp-queue/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -185,6 +191,9 @@ jobs:
     needs: [wp-check]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
 
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
