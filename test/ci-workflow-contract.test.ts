@@ -9,7 +9,7 @@ const workflowFiles = readdirSync(workflowsDirectory, { withFileTypes: true })
   .map((entry) => join(workflowsDirectory, entry.name))
   .sort();
 const workflow = readFileSync(join(workflowsDirectory, "ci.yml"), "utf8");
-const expectedPreviewCallerSha = "2003ca953f336efb779165f748e1ad8408565428";
+const expectedPreviewCallerSha = "2de1dae83d418c14741b430ae37523629032ce1d";
 
 test("CI workflow exposes wp-check as the branch-protection-facing gate", () => {
   assert.match(workflow, /\n  wp-check:\n/u);
@@ -138,7 +138,7 @@ test("release automation skips heavy PR and merge validations outside the releas
   assert.match(e2eJob, /uses:\s*voidzero-dev\/setup-vp@[0-9a-f]{40}/u);
   assert.match(
     e2eJob,
-    /uses: DopplerHQ\/cli-action@cdd4670c26c06688d7afe8ff3b76b1cac918f4da # v4/u,
+    /uses: DopplerHQ\/cli-action@4819d808ab99e5cde19a0637a16536a4038fad73 # v4\.0\.1/u,
   );
   assert.match(e2eJob, /vp exec playwright install --with-deps chromium/u);
   assert.match(e2eJob, /vp install --frozen-lockfile/u);
@@ -155,7 +155,7 @@ test("release automation skips heavy PR and merge validations outside the releas
   assert.match(cleanupWorkflow, /uses: oven-sh\/setup-bun@[0-9a-f]{40}/u);
   assert.match(
     cleanupWorkflow,
-    /uses: DopplerHQ\/cli-action@cdd4670c26c06688d7afe8ff3b76b1cac918f4da # v4/u,
+    /uses: DopplerHQ\/cli-action@4819d808ab99e5cde19a0637a16536a4038fad73 # v4\.0\.1/u,
   );
   assert.match(cleanupWorkflow, /wp secrets run --sink e2e --profile preview/u);
   assert.match(cleanupWorkflow, /CI_SECRET_PROVIDER_TOKEN_PREVIEW/u);
