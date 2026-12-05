@@ -58,7 +58,7 @@ catalogs:
     "@cloudflare/workers-types": ^4.20260423.1
     drizzle-kit: ^0.31.10
     drizzle-orm: ^0.45.2
-    hono: ^4.12.14
+    hono: ^4.13.16
     postgres: ^3.4.9
     wrangler: ^4.170.0
 confirmModulesPurge: false
