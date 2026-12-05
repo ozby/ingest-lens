@@ -10,12 +10,15 @@ jobs:
   e2e-local:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
 
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
     steps:
-      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -24,9 +27,9 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2003ca953f336efb779165f748e1ad8408565428
+      - uses: webpresso/github-actions/.github/actions/setup-wp@529ad0c38a4d508f1929a2b170b79b77b9d6f28a
         with:
-          version: "0.0.6"
+          version: "0.0.27"
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
