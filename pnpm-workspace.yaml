@@ -125,7 +125,9 @@ overrides:
   tmp: "^0.2.6"
   "undici@^6": ">=6.29.1 <7.0.0"
   "undici@^7": ">=7.30.1 <8.0.0"
-  valibot: "^1.4.2"
+  valibot: "1.6.0"
+  "rulesync>valibot": "1.6.0"
+  "@valibot/to-json-schema>valibot": "1.6.0"
   ws: "^8.23.0"
   zod: "^4.6.6"
 

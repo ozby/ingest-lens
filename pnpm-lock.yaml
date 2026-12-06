@@ -155,7 +155,9 @@ overrides:
   tmp: ^0.2.6
   undici@^6: '>=6.29.1 <7.0.0'
   undici@^7: '>=7.30.1 <8.0.0'
-  valibot: ^1.4.2
+  valibot: 1.6.0
+  rulesync>valibot: 1.6.0
+  '@valibot/to-json-schema>valibot': 1.6.0
   ws: ^8.23.0
   zod: ^4.6.6
 
@@ -167,7 +169,7 @@ importers:
     dependencies:
       rulesync:
         specifier: 8.15.1
-        version: 8.15.1(valibot@1.4.0(typescript@7.0.2))
+        version: 8.15.1(valibot@1.6.0(typescript@7.0.2))
     devDependencies:
       '@changesets/cli':
         specifier: 'catalog:'
@@ -4410,7 +4412,7 @@ packages:
   '@valibot/to-json-schema@1.6.0':
     resolution: {integrity: sha512-d6rYyK5KVa2XdqamWgZ4/Nr+cXhxjy7lmpe6Iajw15J/jmU+gyxl2IEd1Otg1d7Rl3gOQL5reulnSypzBtYy1A==}
     peerDependencies:
-      valibot: ^1.4.2
+      valibot: 1.6.0
 
   '@vercel/oidc@3.2.0':
     resolution: {integrity: sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==}
@@ -6246,8 +6248,8 @@ packages:
     resolution: {integrity: sha512-eXK1UInq2bPmjyX6e3VHIzMLobc4J94i4AWn+Hpq3OU5KkrRC96OAcR3PRJ/pGu6m8TRnBHP9dkXQVsT/COVIA==}
     engines: {node: '>=0.10.0'}
 
-  isbot@5.2.1:
-    resolution: {integrity: sha512-dJ+LpKyClQZ7NG+j3OensC/mAZkGpukE9YUrgPYvAZj2doVL0edfDgywTUh5CXa0o+nW9a1V9e5+CJTX8+SxRw==}
+  isbot@5.2.5:
+    resolution: {integrity: sha512-gspMa/NLiRYqjwiqbvtnUdqNTkeERrELY3L8ZmVmpqiX0k28zyu9mrMYNNQACbhUhIVaD4kVlTmoCIb0/9FUFA==}
     engines: {node: '>=18'}
 
   isexe@2.0.0:
@@ -7438,9 +7440,9 @@ packages:
     resolution: {integrity: sha512-1gnZf7DFcoIcajTjTwjwuDjzuz4PPcY2StKPlsGAQ1+YH20IRVrBaXSWmdjowTJ6u8Rc01PoYOGHXfP1mYcZNQ==}
     engines: {node: '>= 18'}
 
-  seroval-plugins@1.5.5:
-    resolution: {integrity: sha512-+BDhqYM6CEn3x09v44dpa9p6974FuUB2dxk+Ctn04k0cO1Zt6QODTXfmEZK0eBaTe/fJBvP4NMGuNJ+R8T+QMg==}
-    engines: {node: '>=10'}
+  seroval-plugins@1.8.1:
+    resolution: {integrity: sha512-4sKSORDRE0pGQdOzaJidLHCHfAR1vQy4LgUe88Q3osb5pF/vbrrTnkSh6cJtjsoAFB6du+OeGzuiFiAz0hgGjg==}
+    engines: {node: '>=20'}
     peerDependencies:
       seroval: ^1.8.4
 
@@ -7962,11 +7964,16 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
+  use-sync-external-store@1.7.0:
+    resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  valibot@1.4.0:
-    resolution: {integrity: sha512-iC/x7fVcSyOwlm/VSt7RlHnzNGLGvR9GnxdifUeWoCJo0q4ZZvrVkIHC6faTlkxG47I2Y4UrFquPuVHCrOnrLg==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -11819,7 +11826,7 @@ snapshots:
       '@tanstack/history': 1.162.0
       '@tanstack/react-store': 0.9.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@tanstack/router-core': 1.171.15
-      isbot: 5.2.1
+      isbot: 5.2.5
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
 
@@ -11828,7 +11835,7 @@ snapshots:
       '@tanstack/store': 0.9.3
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
-      use-sync-external-store: 1.6.0(react@19.2.5)
+      use-sync-external-store: 1.7.0(react@19.2.5)
 
   '@tanstack/react-table@8.21.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
@@ -11841,7 +11848,7 @@ snapshots:
       '@tanstack/history': 1.162.0
       cookie-es: 3.1.1
       seroval: 1.8.5
-      seroval-plugins: 1.5.5(seroval@1.8.5)
+      seroval-plugins: 1.8.1(seroval@1.8.5)
 
   '@tanstack/store@0.9.3': {}
 
@@ -12141,9 +12148,9 @@ snapshots:
     dependencies:
       '@typescript/old': typescript@6.0.3
 
-  '@valibot/to-json-schema@1.6.0(valibot@1.4.0(typescript@7.0.2))':
+  '@valibot/to-json-schema@1.6.0(valibot@1.6.0(typescript@7.0.2))':
     dependencies:
-      valibot: 1.4.0(typescript@7.0.2)
+      valibot: 1.6.0(typescript@7.0.2)
 
   '@vercel/oidc@3.2.0': {}
 
@@ -13634,7 +13641,7 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
 
-  fastmcp@3.34.0(@valibot/to-json-schema@1.6.0(valibot@1.4.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4):
+  fastmcp@3.34.0(@valibot/to-json-schema@1.6.0(valibot@1.6.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4):
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
       '@standard-schema/spec': 1.1.0
@@ -13646,7 +13653,7 @@ snapshots:
       strict-event-emitter-types: 2.0.0
       undici: 7.30.2
       uri-templates: 0.2.0
-      xsschema: 0.4.4(@valibot/to-json-schema@1.6.0(valibot@1.4.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
+      xsschema: 0.4.4(@valibot/to-json-schema@1.6.0(valibot@1.6.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       yargs: 18.0.0
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
@@ -14071,7 +14078,7 @@ snapshots:
 
   is-windows@1.0.2: {}
 
-  isbot@5.2.1: {}
+  isbot@5.2.5: {}
 
   isexe@2.0.0: {}
 
@@ -15354,17 +15361,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  rulesync@8.15.1(valibot@1.4.0(typescript@7.0.2)):
+  rulesync@8.15.1(valibot@1.6.0(typescript@7.0.2)):
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
       '@octokit/request-error': 7.1.0
       '@octokit/rest': 22.0.1
       '@toon-format/toon': 2.3.1
-      '@valibot/to-json-schema': 1.6.0(valibot@1.4.0(typescript@7.0.2))
+      '@valibot/to-json-schema': 1.6.0(valibot@1.6.0(typescript@7.0.2))
       commander: 14.0.3
       effect: 3.22.6
       es-toolkit: 1.45.1
-      fastmcp: 3.34.0(@valibot/to-json-schema@1.6.0(valibot@1.4.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4)
+      fastmcp: 3.34.0(@valibot/to-json-schema@1.6.0(valibot@1.6.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4)
       globby: 16.1.1
       gray-matter: 4.0.3
       js-yaml: 4.3.2
@@ -15433,7 +15440,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  seroval-plugins@1.5.5(seroval@1.8.5):
+  seroval-plugins@1.8.1(seroval@1.8.5):
     dependencies:
       seroval: 1.8.5
 
@@ -15972,9 +15979,13 @@ snapshots:
     dependencies:
       react: 19.2.5
 
+  use-sync-external-store@1.7.0(react@19.2.5):
+    dependencies:
+      react: 19.2.5
+
   util-deprecate@1.0.2: {}
 
-  valibot@1.4.0(typescript@7.0.2):
+  valibot@1.6.0(typescript@7.0.2):
     optionalDependencies:
       typescript: 7.0.2
 
@@ -16515,9 +16526,9 @@ snapshots:
 
   xmlchars@2.2.0: {}
 
-  xsschema@0.4.4(@valibot/to-json-schema@1.6.0(valibot@1.4.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7):
+  xsschema@0.4.4(@valibot/to-json-schema@1.6.0(valibot@1.6.0(typescript@7.0.2)))(effect@3.22.6)(sury@10.0.4)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7):
     optionalDependencies:
-      '@valibot/to-json-schema': 1.6.0(valibot@1.4.0(typescript@7.0.2))
+      '@valibot/to-json-schema': 1.6.0(valibot@1.6.0(typescript@7.0.2))
       effect: 3.22.6
       sury: 10.0.4
       zod: 4.6.7
