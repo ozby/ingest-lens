@@ -27,8 +27,8 @@ command rather than reintroducing repo-local host scaffolding.
 Start the dev server (secrets injected) or offline:
 
 ```bash
-wp secrets run --sink dev-server --profile preview -- wp run dev
-wp run dev                  :offline (no secret injection)
+wp run dev           # injects preview secrets via wp secrets run
+wp run dev:offline   # offline (no secret injection)
 ```
 
 ## Verify before you open a PR
@@ -45,11 +45,11 @@ The full maintainer check mirrors CI. Some steps require secrets or a Neon E2E
 branch and are **maintainer-only**:
 
 ```bash
-vp check                                      # aggregate lint + types + format
-wp run build                                  # all packages build
-wp audit docs-frontmatter                     # docs:check
+vp check                          # aggregate lint + types + format
+wp run build                      # all packages build
+wp audit docs-frontmatter         # docs:check
 wp audit blueprint-lifecycle      # blueprints:check
-wp run e2e --suite foundation                 # maintainer-only; needs a Neon E2E branch (or --suite full)
+wp e2e --suite foundation         # maintainer-only; needs a Neon E2E branch (or --suite full)
 ```
 
 ## Planned work goes through blueprints
@@ -64,12 +64,15 @@ symlinker.
 ## Branch and commit conventions
 
 - Branch off `main`; never commit directly to `main`.
-- Commit messages follow the **Lore Commit Protocol**: a conventional-commit
-  subject (e.g. `feat(delivery): ...`, `fix(ci): ...`, `docs(blueprints): ...`)
-  plus structured git trailers that record the decision and how it was
-  verified. Commits are validated by commitlint and the repo's commit hooks.
+- Commit subjects follow Conventional Commits (`feat(delivery): ...`,
+  `fix(ci): ...`, `docs(blueprints): ...`), validated by `commitlint`
+  (`@commitlint/config-conventional`).
+- `.husky/commit-msg` notes that Webpresso does not enforce Lore trailers here;
+  squash commits are the durable review boundary. Optional decision and
+  verification trailers follow the
+  [Lore Commit Protocol](docs/conventions/lore-commit-protocol.md).
 
-Trailer format (match existing `git log`):
+Example commit with optional trailers:
 
 ```
 <type>(<scope>): <subject>
@@ -77,7 +80,7 @@ Trailer format (match existing `git log`):
 <body explaining the decision>
 
 Verified:
-- <command or check that was run, e.g. wp test --file ...>
+- <command or check that was run, e.g. wp test --files ...>
 - <command or check>
 
 Co-Authored-By: <Name> <email>

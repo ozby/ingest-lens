@@ -3,7 +3,7 @@ type: research
 title: "Cross-repo Vite bundle guardrails and route-splitting abstraction"
 subject: "Abstracting Vite/React bundle-budget checks and stale dynamic-import recovery across node-pubsub and Webpresso while keeping route splitting app-specific"
 date: 2026-04-23
-last_updated: "2026-04-25"
+last_updated: "2026-12-06"
 confidence: high
 verdict: adopt-agent-kit-budget-cli-only
 ---
@@ -134,7 +134,7 @@ For Webpresso, the fit is also strong but different. Webpresso's vision is to he
 
 - Root scripts already use Bun for repository checks.
 - `apps/client` uses Vite 8, React 18, `react-router-dom` v6, and a plain `BrowserRouter` / `<Routes>` entry point.
-- `@webpresso/agent-kit` is already a root dev dependency, so the repo should call `wp audit bundle-budget` instead of adding a duplicate local analyzer script.
+- `@webpresso/app-config` is already a root dev dependency and `wp audit bundle-budget` is provided by the global `wp` CLI, so the repo calls `wp audit bundle-budget` instead of adding a duplicate local analyzer script.
 - `React.lazy` route splitting fits because page modules default export components.
 
 Webpresso stack fit:

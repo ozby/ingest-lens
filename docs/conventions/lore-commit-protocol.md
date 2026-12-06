@@ -1,16 +1,19 @@
 ---
 type: guide
-last_updated: "2026-04-22"
+last_updated: "2026-12-06"
 ---
 
 # Lore Commit Protocol
 
 A **Lore commit** is a commit that encodes an architectural decision,
-constraint, or deliberate trade-off directly in the git history. The hook enforces the trailer baseline for every commit; `[lore]` remains a useful
-subject marker for commits that are primarily architectural decision records.
+constraint, or deliberate trade-off directly in the git history. `[lore]` is a
+subject marker for commits that capture architectural decisions; Webpresso does
+not enforce Lore trailers in `.husky/commit-msg` (squash commits are the
+durable review boundary), while `commitlint` validates Conventional Commit
+headers via `@commitlint/config-conventional`.
 
-Everyday feature commits can keep short bodies, but they still need the minimum
-Lore trailer evidence required by the hook.
+Everyday feature commits can use standard Conventional Commit messages and add
+Lore trailers when recording design trade-offs.
 
 ## When to use `[lore]`
 
@@ -30,9 +33,10 @@ Do **not** use `[lore]` for:
 ## Trailer Vocabulary
 
 All trailers follow the `git interpret-trailers` key-colon-space-value
-convention. The commit-msg hook requires `Confidence:` plus at least one of `Constraint:`, `Rejected:`, or `Directive:`.
+convention. When authoring a Lore commit, include `Confidence:` plus at least one
+of `Constraint:`, `Rejected:`, or `Directive:`.
 
-### Required for every commit
+### Recommended for Lore commits
 
 | Trailer                           | Description                                                  |
 | --------------------------------- | ------------------------------------------------------------ |
@@ -88,16 +92,15 @@ Directive: Every delivery attempt carries an independently computed HMAC over
 Confidence: high
 Scope-risk: medium
 Reversibility: hard
-Tested: integration suite green (apps/api-server/src/tests/integration/eventPlatform.test.ts)
+Tested: worker signing unit suite green (apps/workers/src/consumers/webhookSigning.test.ts)
 Not-tested: replay-attack scenario under network partition
 Related: ADR-0001
 ```
 
-## Validator
+## Hook and validator behavior
 
-The commit-msg hook in `.husky/commit-msg` runs the repo's Lore validator. It verifies:
-
-1. `Confidence:` trailer is present with a valid value
-2. At least one of `Constraint:`, `Rejected:`, or `Directive:` is present
-
-All commits must include the Lore trailers enforced by the hook.
+- `commitlint.config.ts` extends `@commitlint/config-conventional` and validates
+  Conventional Commit headers.
+- `.husky/commit-msg` explicitly notes: "Webpresso does not enforce Lore trailers
+  here; squash commits are the durable review boundary." Lore trailers remain a
+  recommended convention for non-trivial decision commits, not a hook gate.

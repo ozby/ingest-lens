@@ -1,11 +1,11 @@
 ---
 type: guide
-last_updated: "2026-05-23"
+last_updated: "2026-12-06"
 ---
 
 # Execution Roadmap
 
-Current as of: 2026-05-23
+Current as of: 2026-12-06
 
 Vision and public positioning live in [`VISION.md`](../../VISION.md);
 this file is execution sequencing only. The system-level mermaid view of
@@ -21,14 +21,9 @@ what has shipped lives in
 ## Status
 
 Wave 1 (engineering rigor), Wave 2 (public identity / IngestLens
-rebrand), and Wave 3 (integration-platform AI demo) have all
-**shipped**.
-
-The repo currently has one active simplification program:
-
-- **[`system-clarity-hardening`](../../blueprints/completed/system-clarity-hardening/_overview.md)** — completed broad cleanup
-  wave focused on reviewer-first docs, architecture distillation,
-  contract normalization, and reducing high-signal incidental complexity.
+rebrand), Wave 3 (integration-platform AI demo), and the
+[`system-clarity-hardening`](../../blueprints/completed/system-clarity-hardening/_overview.md)
+cleanup wave have all **shipped**.
 
 ## Completed
 
@@ -65,19 +60,22 @@ The repo currently has one active simplification program:
 | public-dataset-demo-ingestion      | Demo packaged around public ATS fixture data with optional allowlisted live fetch |
 | adopt-workers-test-kit             | Replace hand-rolled CF mock factories with `@webpresso/agent-workers-test`        |
 | adopt-db-branching                 | Adopt `@webpresso/db-branching` `BranchProvider` interface for Neon E2E branches  |
+| system-clarity-hardening           | Reviewer-first docs, architecture distillation, and contract normalization        |
 
 ## Recently shipped (post-wave hardening)
 
 These landed after the last wave closed and aren't tracked as separate
 blueprints, but are load-bearing for the current state:
 
-- **JWT jti revocation via KV** (closes tech-debt `h-001`) — commit `f29d83e`.
+- **JWT `jti` revocation check in middleware** (partial progress on [`h-001`](../../tech-debt/accepted/h-001-jwt-jti-revocation-blocklist.md)) — `isJtiRevoked` (`revoked:<jti>` in KV) is wired in `apps/workers/src/middleware/auth.ts`, while the `/logout` route in `apps/workers/src/routes/legacyAuth.ts` remains open (`apps/workers/src/auth/crypto.ts` keeps the logout route TODO; commit `f29d83e` updated test fixtures only).
 - **oxlint complexity ≤ 10 enforcement** — hot-path decomposition across
   workers, intake adapter, and lab core; commit `83c3a88`.
 - **Pulumi `prd` stack resources + lab UI fonts committed** — commit
   `78990b0`.
-- **Catalog migration of `@webpresso/agent-kit` to git+ssh** — commit
-  `af1c3b7`; replaces machine-local `file:` paths.
+- **Shared `@webpresso/app-config` catalog dependency** — root and workspace
+  packages consume `@webpresso/app-config` via `pnpm-workspace.yaml` `catalog:`
+  (superseding the retired `@webpresso/agent-kit` git+ssh migration in commit
+  `af1c3b7`).
 - **`delivery-consumer-correctness` (blueprint)** — three correctness fixes in
   the push-delivery consumer: `msg.attempts` for backoff (B1), 4xx/5xx
   failure classification routing permanents to DLQ (B2), and README +
@@ -87,17 +85,14 @@ blueprints, but are load-bearing for the current state:
 
 ## What's next
 
-The current priority is to finish
-[`system-clarity-hardening`](../../blueprints/completed/system-clarity-hardening/_overview.md)
-before adding new surface-area breadth. After that wave closes, the natural
-follow-on candidates are:
+With [`system-clarity-hardening`](../../blueprints/completed/system-clarity-hardening/_overview.md)
+completed, natural follow-on candidates include:
 
 - `manual-replay-after-approval` — surface a re-run button for already-approved
   mapping revisions (deferred from `ai-payload-intake-mapper` v1).
 - `additional-demo-lenses` — extend beyond the seeded ATS fixture catalog
   while preserving the public-data boundary.
-- `tech-debt-h-002` / `tech-debt-h-003` — remediation steps already
-  documented (`907112a`); promote to blueprints when scheduled.
+- Open accepted tech-debt items under `tech-debt/accepted/` (`h-001` through `h-005`) — promote to blueprints when scheduled.
 
 ## Key constraints (still binding)
 
