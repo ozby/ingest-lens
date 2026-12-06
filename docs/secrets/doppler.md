@@ -1,6 +1,6 @@
 ---
 type: runbook
-last_updated: "2026-06-17"
+last_updated: "2026-12-06"
 ---
 
 # Secret Provider Management Runbook
@@ -12,7 +12,7 @@ Provider implementation details are intentionally kept behind Webpresso surfaces
 
 Use only these surfaces:
 
-- configure the repo secret selection through `wp secrets doctor --profile <profile> --json ...`
+- inspect the repo secret selection through `wp secrets doctor --profile <profile> --json`
 - run secret-scoped commands through `wp secrets run --sink <sink> --profile <profile> -- <cmd>`
 - pass CI through the shared reusable workflow contract using profile-specific Doppler config tokens
 - never persist `.env*` / `.dev.vars*` files
@@ -30,20 +30,21 @@ From the repo root:
 
 ```bash
 vp install --frozen-lockfile
-wp secrets doctor --profile <profile> --json show
+wp secrets doctor --profile <profile> --json
 ```
 
-If no local runtime selection exists yet, choose one with the canonical Webpresso surface:
+To inspect options or verify live provider auth:
 
 ```bash
-wp secrets doctor --profile <profile> --json --help
+wp secrets doctor --help
+wp secrets doctor --profile <profile> --probe --json
 ```
 
-Then run secret-aware commands only through the wrapper:
+Then run secret-aware commands through the repo deploy scripts or `wp secrets run`:
 
 ```bash
-wp secrets run --sink pulumi --profile preview -- wp run --filter @repo/infra preview
-wp secrets run --sink pulumi --profile production -- wp run --filter @repo/infra up:prd
+wp run deploy:preview
+wp run deploy:production
 wp secrets run --sink deploy-wrangler --profile preview -- bun infra/src/deploy/deploy.ts dev
 ```
 

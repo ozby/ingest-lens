@@ -1,6 +1,6 @@
 ---
 type: migration
-last_updated: "2026-04-22"
+last_updated: "2026-12-06"
 ---
 
 # Migration: Turbo → Vite Plus
@@ -13,12 +13,12 @@ Date: 2026-04-22
 
 ## What changed
 
-| Before                                 | After                                 |
-| -------------------------------------- | ------------------------------------- |
-| `turbo run <task>`                     | `wp run <task>`                       |
-| `turbo.json` task graph                | pnpm workspace deps + `wp run --deps` |
-| `"turbo": "^2.4.4"` devDep             | `"vite-plus": "0.1.19"` devDep        |
-| `eslint-plugin-turbo` in config-eslint | removed                               |
+| Before                                 | After                                               |
+| -------------------------------------- | --------------------------------------------------- |
+| `turbo run <task>`                     | `wp run <task>`                                     |
+| `turbo.json` task graph                | pnpm workspace deps + `wp run --deps`               |
+| `"turbo": "^2.4.4"` devDep             | `"vite-plus": "^1.8.0"` devDep (initially `0.1.19`) |
+| `eslint-plugin-turbo` in config-eslint | removed                                             |
 
 ## Timing baseline
 
@@ -43,5 +43,4 @@ No data migrations or database changes; rollback is purely a config revert.
 
 - No remote cache equivalent to Turbo remote caching in vite-plus v0.1.x.
   Add Nx remote cache or similar only if cold-start regression is measured.
-- `vite-plus` is pre-1.0 (v0.1.19). API stability risk acknowledged; pinned
-  exactly in catalog (`vite-plus: 0.1.19`).
+- Originally migrated on pre-1.0 `v0.1.19`; the workspace now pins `vite-plus: ^1.8.0` in `package.json` and `pnpm-workspace.yaml`.

@@ -1,6 +1,6 @@
 ---
 type: runbook
-last_updated: "2026-04-27"
+last_updated: "2026-12-06"
 ---
 
 # Dev Deploy Runbook
@@ -81,18 +81,21 @@ curl -s https://api.dev.ingest-lens.ozby.dev/health
 
 ## Deploy Client Only (no Pulumi / API changes)
 
+`deploy:dev` is a workspace script on `client` (`apps/client/package.json`), not
+a root script (root `package.json` exposes `deploy:preview`, `deploy:production`,
+and `deploy:dry-run`):
+
 ```bash
-cd apps/client
-wp run deploy:dev
+wp run --filter client deploy:dev
 ```
 
-This runs `build:dev` + `wrangler deploy --env dev` in one step.
+This runs `build:dev` + `wrangler deploy --env dev` in `apps/client/`.
 
 ## Teardown (remove the SPA Worker)
 
 ```bash
 cd apps/client
-npx wrangler delete --env dev --name ingest-lens-client-dev
+wp exec wrangler delete --env dev --name ingest-lens-client-dev
 ```
 
 This removes the Worker, route, and DNS record atomically.
