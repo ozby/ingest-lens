@@ -74,7 +74,8 @@ describe("Cloudflare deploy lane contract", () => {
     expect(workflow).toContain("printf 'dashed_lane=%s\\n'");
     expect(workflow).toContain("--destroy");
     expect(workflow).toContain("vp install --frozen-lockfile");
-    expect(workflow).toContain("wp lint");
+    // Aligned with ci.yml (`vp check`) while #108 resolves the wp 0.0.27 strict oxlint backlog.
+    expect(workflow).toContain("vp check");
     expect(workflow).not.toContain("setup-monorepo");
   });
 

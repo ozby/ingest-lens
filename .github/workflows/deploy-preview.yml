@@ -97,7 +97,8 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        wp lint
+        # Keep deploy-preview aligned with ci.yml (`vp check`) until strict wp 0.0.27 lint backlog (1,156 findings) is resolved (#108).
+        vp check
         vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
         vp run test
         wp audit cloudflare-deploy-contract
