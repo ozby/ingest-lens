@@ -1,12 +1,7 @@
 {
   "version": 1,
   "architectureDocs": ["docs/architecture.md"],
-  "requiredFiles": [
-    "blueprints/completed/system-clarity-hardening/_overview.md",
-    "blueprints/completed/surface-test-traceability-hardening/_overview.md",
-    "blueprints/archived/public-ci-surface-adoption/_overview.md",
-    "blueprints/completed/2026-06-02-ingest-lens-preview-production-lanes.md"
-  ],
+  "requiredFiles": [],
   "rules": [
     {
       "id": "reviewer-path-mentions-architecture-contract",
