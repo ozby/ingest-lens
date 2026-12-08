@@ -48,7 +48,7 @@ jobs:
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if echo "${changed}" | grep -qvE '^(docs/|blueprints/|\.changeset/|[^/]+\.md$)'; then
+          if echo "${changed}" | grep -qvE '^(docs/|\.changeset/|[^/]+\.md$)'; then
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
           else
             echo "docs_only=true" >> "$GITHUB_OUTPUT"
@@ -143,7 +143,6 @@ jobs:
             apps/e2e/src/neon-branches.test.ts \
             packages/wrangler-sync/src/index.test.ts
       - run: vp run catalog:check
-      - run: vp run blueprints:check
 
   mutation:
     if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Version Packages') && !startsWith(github.ref, 'refs/heads/wp-queue/') }}
