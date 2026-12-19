@@ -1,4 +1,4 @@
 {
-  "plugin": ["@webpresso/opencode-plugin"],
+  "plugins": ["@webpresso/plugin-opencode"],
   "mcp": {}
 }
