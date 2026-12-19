@@ -23,7 +23,8 @@ owns the end-user command surface.
 Codex routing instruction surface:
 <wp_instruction_surface host="codex" artifact="AGENTS.md" source="wp_routing">
 <host_contract>
-<native_tool_families>blueprint, investigation, quality, pr-workflow, release, review, session-memory, tool-discovery, ui, worktree, ultragoal, worker</native_tool_families>
+<native_tool_families>blueprint, quality, pr-workflow, review, session-memory, tool-discovery, worktree, ultragoal</native_tool_families>
+<cli_discovery>Core stays in MCP; CLI ops (qa, e2e, rust-check, bench, ultragoal, conversation, agent, coordinator, release-progress, release-readiness, session, delivery, sandbox, gain) run via wp cmd [--json]. Discover: wp help --json or tool_surface(surface='cli', query='...').</cli_discovery>
 <stdout_noop>No-op hooks write {} on stdout; durable guidance belongs in AGENTS.md.</stdout_noop>
 <lifecycle_notes>
 <note>Codex reads repository instruction files for durable guidance.</note>
@@ -36,8 +37,9 @@ Codex routing instruction surface:
 ## Plan
 
 Use blueprints for non-trivial work. Keep specs, tasks, dependencies, checks,
-and acceptance criteria current in [`blueprints/`](./blueprints/)
-lifecycle directories.
+and acceptance criteria current in the local SQLite blueprint store synced via
+Platform (`blueprint_save`, `blueprint_transition`, `blueprint_sync`,
+or `wp blueprint`). Link PRs with a `Blueprint: <slug>` trailer.
 
 For non-trivial changes, create and start a blueprint before edits. Never edit
 `main`. Non-`*.md` PRs need one unless `Blueprint-exempt: <reason>` or Dependabot-only.
@@ -51,7 +53,7 @@ Catalog-owned surfaces:
 
 ## Implement
 
-- Command routing is `wp`, then `vp`, then `pnpm`; use each only when the prior facade has no equivalent.
+- Command routing is `wp`, then `vp`, then `bun`; use each only when the prior facade has no equivalent.
 - Prefer repo scripts/wrappers over ad-hoc commands.
 - Repo hook/tool denial: switch to the named facade/lifecycle; do not retry raw.
 - Reuse nearby patterns; apply DRY, SOLID, YAGNI, and KISS.
@@ -111,57 +113,22 @@ and workflow examples must follow this hierarchy without exception.
 
 ## Safety boundaries
 
-- Do not commit secrets or credentials.
-- Do not persist secret files (`.env*`, `.dev.vars*`).
-- Use `wp secrets doctor`/`wp secrets run` for secret-scoped commands.
-- Keep secret/path checks on shared audit surfaces when available.
-- Do not commit agent surfaces (`.agent/`, `.agents/`, `.cursor/`, `.codex/`, `.opencode/`).
-- Do not hand-edit generated or derived surfaces; edit the catalog in webpresso/app.
-- Do not push directly to `main`; use PRs and keep CI green.
-- Do not bypass hooks or verification gates.
-- Treat publishable tarballs as public disclosure surfaces.
+- Never commit secrets or credentials, or persist secret files (`.env*`, `.dev.vars*`); use `wp secrets doctor`/`wp secrets run` and shared audit surfaces.
+- Never commit agent surfaces or hand-edit generated files; edit the catalog in webpresso/app.
+- Never push to `main` directly, bypass hooks or verification gates, or treat publishable tarballs as non-public; keep CI green.
 - Surface conflicts between this file and deeper repo instructions instead of silently ignoring either.
 
-## Durable planning surface
+## Planning and release
 
-- Materialized by setup: blueprint lifecycle directories under `blueprints/`; put PRDs/tests beside them.
-- Generated on demand (not created by setup): boundary contracts at `.agent/planning/contracts/`, state at `.agent/planning/state/`, notes at `.agent/planning/notepad.md`, memory at `.agent/planning/project-memory.json`.
-- Update boundary contracts before claiming readiness when ownership, build boundaries, or package consumption changes.
+- Blueprints: local SQLite store (`~/.webpresso/data/blueprints.sqlite`) synced with Platform (`wp login && wp blueprint sync`); generated planning files live under `.agent/planning/` (contracts, state, notepad, project memory). Update boundary contracts before claiming readiness when ownership, build boundaries, or package consumption changes.
+- Releases: Changesets, `patch` by default; never bump versions or publish locally (`wp run changeset:status`).
+- Packages: no `../` imports, no `.mjs`, `wp` > `vp` > `bun`, `"type": "module"`.
 
-## Releases
-
-Release-visible package changes use Changesets. Default to `patch`; do not
-bump versions or publish locally.
-
-```bash
-wp run changeset:status
-```
-
-Protocol: `.agent/rules/changeset-release.md`
-
-## Package conventions
-
-- No `../` parent-relative imports — use workspace deps + subpath exports.
-- No `.mjs` source files — write `.ts`.
-- Use `wp` > `vp` > `pnpm`; no `npm install`/`npx` setup guidance.
-- All packages: `"type": "module"`.
-
-Full details: `.agent/rules/package-conventions.md`
+Full planning, release, package, and safety detail: `.agent/rules/planning-and-release.md`
 
 ## Repository map
 
-- `@repo/e2e` — `apps/e2e`
-- `@repo/infra` — `infra`
-- `@repo/lab` — `apps/lab`
-- `@repo/lab-core` — `packages/lab-core`
-- `@repo/lab-s1a-correctness` — `apps/lab/scenarios/s1a-correctness`
-- `@repo/lab-s1b-latency` — `apps/lab/scenarios/s1b-latency`
-- `@repo/test-utils` — `packages/test-utils`
-- `@repo/types` — `packages/types`
-- `@repo/workers` — `apps/workers`
-- `@repo/wrangler-sync` — `packages/wrangler-sync`
-- `client` — `apps/client`
-- `ingest-lens` — `.`
+Authoritative in `package.json#workspaces` and each `package.json#name` (or the generated `monorepo-navigation` skill).
 
 ## Tech stack
 

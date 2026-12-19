@@ -154,17 +154,15 @@ e2e/fixtures/smoke.html
 !.agents/plugins/
 .agents/plugins/*
 !.agents/plugins/marketplace.json
-.antigravity/
 .cursor/
-.gemini/
 .runtime/
 .opencode/
 .codex/
+.antigravity/
+.gemini/
 _worktrees/
 .webpresso/*
 !.webpresso/secrets.config.json
-!.webpresso/merge-queue.json
-.webpresso/hooks-manifest.json
 .claude/settings.json
 .claude/settings.local.json
 .claude/agents/
@@ -174,19 +172,25 @@ _worktrees/
 .claude/skills/
 .claude/worktrees/
 .claude/scheduled_tasks.lock
-.rulesync.tmp-*
-.*.wp-write-*-*.tmp
-.tmp-*
-.cursor/rules/
 .opencode/agents/
 .opencode/commands/
 .agents/skills/
 .agent/.merged.provenance.json
 .agent/.compile-manifest.json
 .agent/.rotation-log.jsonl
-.agent/.blueprints.lock
-.agent/.blueprints.snapshot.sql
 .agent/.tail-hint-history.jsonl
+# `wp compile` derives .rulesync/ from the canonical agent sources and replaces
+# it wholesale on every run, so it is a build artifact rather than the
+# hand-authored source tree rulesync's own docs describe. The .tmp- dirs are
+# its staging area, normally renamed away but left behind by an interrupt.
+.rulesync/
+.rulesync.tmp-*
+# Atomic tracked-file rewrites use same-directory siblings so rename stays on
+# one filesystem. SIGKILL can prevent their best-effort cleanup.
+.*.wp-write-*-*.tmp
+# Agent command dumps at repo root (not product atomic path.tmp-<pid> staging).
+# Prefer $TMPDIR/webpresso/scratch/ so dirty-primary / merge-cleanup stay clean.
+.tmp-*
 # Stryker writes these mutation-test artifacts beside consumer source trees.
 .stryker-tmp/
 reports/mutation/
