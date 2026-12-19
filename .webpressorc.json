@@ -9,34 +9,6 @@
       "web-design-guidelines"
     ]
   },
-  "hosts": {
-    "selected": [],
-    "requiredCapabilities": [
-      "verify",
-      "fix",
-      "plan-refine",
-      "best-practice-research",
-      "testing-philosophy",
-      "tph",
-      "claude",
-      "codex",
-      "opencode-go",
-      "plan-eng-review",
-      "plan-ceo-review",
-      "plan-design-review",
-      "plan-devex-review",
-      "browse",
-      "devex-review",
-      "design-review",
-      "hooks-doctor",
-      "tech-debt",
-      "lore-protocol",
-      "deep-research",
-      "goal",
-      "autopilot"
-    ],
-    "visibility": {}
-  },
   "audit": {
     "toolchainIsolation": {
       "allowDependencies": ["@playwright/test", "tsx", "vitest", "wrangler"]
@@ -46,5 +18,6 @@
     "overrides": []
   },
   "scripts": {},
-  "durablePlanningRoot": ".agent/planning/"
+  "durablePlanningRoot": ".agent/planning/",
+  "profile": "full"
 }
