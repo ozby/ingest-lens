@@ -106,14 +106,16 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
+      - uses: webpresso/github-actions/.github/actions/setup-wp@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
         with:
-          version: "0.0.27"
+          version: "0.0.32"
           auth: none
           package-root: true
       - name: Check workflow action pins
         run: node scripts/check-workflow-action-pins.ts
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.4.4"
       - run: vp install --frozen-lockfile
       - name: Secretlint
         run: |

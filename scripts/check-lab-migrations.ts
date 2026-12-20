@@ -9,9 +9,9 @@
  * Exit 0 = no violations. Exit 1 = violations found.
  */
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
-const MIGRATIONS_DIR = join(import.meta.dir, "../packages/lab-core/migrations");
+const MIGRATIONS_DIR = join(dirname(import.meta.dirname), "packages", "lab-core", "migrations");
 
 // Matches public.<identifier> in SQL (case-insensitive)
 // This covers: public.table_name, "public".table_name, public."table_name"

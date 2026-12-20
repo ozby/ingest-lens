@@ -11,7 +11,17 @@
   },
   "audit": {
     "toolchainIsolation": {
-      "allowDependencies": ["@playwright/test", "tsx", "vitest", "wrangler"]
+      "allowDependencies": [
+        "@playwright/test",
+        "@stryker-mutator/core",
+        "@stryker-mutator/typescript-checker",
+        "@stryker-mutator/vitest-runner",
+        "tsx",
+        "typescript",
+        "vite",
+        "vitest",
+        "wrangler"
+      ]
     }
   },
   "rules": {

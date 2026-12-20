@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-const REPO_ROOT = resolve(import.meta.dirname, "..", "..", "..");
+import { findE2eRepoRoot } from "#repo-root";
+
+const REPO_ROOT = findE2eRepoRoot(import.meta.url);
 
 function readJson<T>(relativePath: string): T {
   return JSON.parse(readFileSync(resolve(REPO_ROOT, relativePath), "utf8")) as T;
@@ -17,18 +19,18 @@ describe("global wp contract", () => {
     }>("package.json");
 
     expect(packageJson.devDependencies?.["@webpresso/app-config"]).toBe("catalog:");
-    expect(packageJson.devDependencies?.["@webpresso/agent-kit"]).toBeUndefined();
+    expect(packageJson.devDependencies?.["@webpresso/agent-kit"]).toBe(undefined);
     expect(packageJson.scripts?.["setup:agent"]).toBe("wp setup");
-    expect(packageJson.scripts?.postinstall).toBeUndefined();
+    expect(packageJson.scripts?.postinstall).toBe(undefined);
     expect(JSON.stringify(packageJson.scripts ?? {})).not.toContain("run-webpresso-cli");
-    expect(readFileSync(resolve(REPO_ROOT, "pnpm-workspace.yaml"), "utf8")).not.toContain(
+    expect(readFileSync(resolve(REPO_ROOT, "package.json"), "utf8")).not.toContain(
       '"@webpresso/agent-kit"',
     );
   });
 
-  it("keeps the generated OpenCode plugin surface on global @webpresso/opencode-plugin", () => {
-    const opencodeConfig = readJson<{ plugin?: string[] }>("opencode.json");
-    expect(opencodeConfig.plugin).toContain("@webpresso/opencode-plugin");
+  it("loads the global Webpresso plugin in OpenCode", () => {
+    const opencodeConfig = readJson<{ plugins: string[] }>("opencode.json");
+    expect(opencodeConfig.plugins).toContain("@webpresso/plugin-opencode");
   });
 
   it("keeps contributor-facing entrypoints on the global wp surface", () => {

@@ -156,10 +156,10 @@ describe("preview helpers", () => {
       deleteCommand: "wrangler delete --env preview-main",
       repoCleanupHook: undefined,
     });
-    expect(buildPreviewCleanupPlan("prd", "pnpm run cleanup:preview")).toEqual({
+    expect(buildPreviewCleanupPlan("prd", "bun run cleanup:preview")).toEqual({
       wranglerEnvName: "production",
       deleteCommand: "wrangler delete --env production",
-      repoCleanupHook: "pnpm run cleanup:preview",
+      repoCleanupHook: "bun run cleanup:preview",
     });
   });
 });

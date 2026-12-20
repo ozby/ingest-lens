@@ -11,10 +11,7 @@ export function findE2eRepoRoot(startLocation: string): string {
   const { root } = parse(current);
 
   while (true) {
-    if (
-      existsSync(join(current, "package.json")) &&
-      existsSync(join(current, "pnpm-workspace.yaml"))
-    ) {
+    if (existsSync(join(current, "package.json")) && existsSync(join(current, "bun.lock"))) {
       return current;
     }
     if (current === root) {

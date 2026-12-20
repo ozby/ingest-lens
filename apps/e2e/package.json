@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#repo-root": "./src/repo-root.ts",
+    "#journey-command": "./journeys/command.ts"
+  },
   "scripts": {
     "lint": "wp lint",
     "check-types": "wp typecheck",

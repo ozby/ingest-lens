@@ -83,11 +83,11 @@ jobs:
       # permissions block REPLACES defaults, so omitting it fails the entire
       # caller at startup before any job is scheduled.
       checks: read
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: deploy
-      wp_version: "0.0.27"
+      wp_version: "0.0.32"
       wp_auth: none
       install_command: |
         vp install --frozen-lockfile
@@ -97,9 +97,9 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        # Keep deploy-preview aligned with ci.yml (`vp check`) until strict wp 0.0.27 lint backlog (1,156 findings) is resolved (#108).
+        # Keep deploy-preview aligned with ci.yml (`vp check`) until the strict lint backlog is resolved (#108).
         vp check
-        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
+        vp run check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-preview.ts --lane ${{ needs.resolve.outputs.dashed_lane }}
@@ -131,11 +131,11 @@ jobs:
     concurrency:
       group: ingest-lens-preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: destroy
-      wp_version: "0.0.27"
+      wp_version: "0.0.32"
       wp_auth: none
       install_command: |
         vp install --frozen-lockfile

@@ -19,6 +19,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:workers",
     "@webpresso/app-config": "catalog:",
-    "typescript": "catalog:tooling"
+    "typescript": "catalog:tooling",
+    "wrangler": "catalog:workers"
   }
 }

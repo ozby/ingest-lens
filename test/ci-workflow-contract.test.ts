@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -9,7 +9,7 @@ const workflowFiles = readdirSync(workflowsDirectory, { withFileTypes: true })
   .map((entry) => join(workflowsDirectory, entry.name))
   .sort();
 const workflow = readFileSync(join(workflowsDirectory, "ci.yml"), "utf8");
-const expectedPreviewCallerSha = "2de1dae83d418c14741b430ae37523629032ce1d";
+const expectedPreviewCallerSha = "2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b";
 
 test("CI workflow exposes wp-check as the branch-protection-facing gate", () => {
   assert.match(workflow, /\n  wp-check:\n/u);
@@ -82,12 +82,12 @@ test("CI uses setup-owned Webpresso tooling without legacy local setup helpers",
     /uses:\s*webpresso\/github-actions\/\.github\/actions\/setup-wp@[0-9a-f]{40}/u,
   );
   assert.match(workflow, /uses: oven-sh\/setup-bun@[0-9a-f]{40}/u);
+  assert.match(workflow, /vp install --frozen-lockfile\n +- run: bun audit --audit-level=low\n/u);
   assert.doesNotMatch(workflow, /name:\s*Expose wp alias from Vite Plus/u);
   assert.doesNotMatch(workflow, /ln -sf "\$\{vp_bin\}" "\$\{RUNNER_TEMP\}\/webpresso-bin\/wp"/u);
-  assert.match(workflow, /wp typecheck/u);
+  assert.match(workflow, /run: vp run check-types\b/u);
   assert.doesNotMatch(workflow, new RegExp("setup-" + "webpresso-toolchain", "u"));
   assert.match(workflow, /uses:\s*voidzero-dev\/setup-vp@[0-9a-f]{40}/u);
-  assert.doesNotMatch(workflow, new RegExp("corepack prepare " + "pnpm@10\\.33\\.0", "u"));
 });
 
 test("CI preview deploy caller grants OIDC permissions and uses preview profile token", () => {

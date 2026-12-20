@@ -3,9 +3,23 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-const REPO_ROOT = resolve(import.meta.dirname, "..", "..", "..");
+import { findE2eRepoRoot } from "#repo-root";
+import { runCommand } from "#journey-command";
+
+const REPO_ROOT = findE2eRepoRoot(import.meta.url);
 
 describe("repo-local e2e runner contract", () => {
+  it("executes the requested binary and preserves argument boundaries and cwd", () => {
+    const result = runCommand(process.execPath, [
+      "-e",
+      "process.stdout.write(JSON.stringify([process.cwd(), ...process.argv.slice(1)]))",
+      "two words",
+      "a;b",
+    ]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe(JSON.stringify([REPO_ROOT, "two words", "a;b"]));
+  });
+
   it("builds the client through a repo-local vite binary instead of the global wp surface", () => {
     const runnerScript = readFileSync(
       resolve(REPO_ROOT, "apps", "e2e", "scripts", "e2e-with-neon.ts"),
@@ -24,7 +38,7 @@ describe("repo-local e2e runner contract", () => {
       "utf8",
     );
 
-    expect(bundleJourney).not.toContain('runCommand("pnpm", ["client:bundle:check"]');
+    expect(bundleJourney).not.toContain('runCommand("bun", ["client:bundle:check"]');
     expect(bundleJourney).not.toContain("client:bundle:check");
   });
 });

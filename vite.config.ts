@@ -19,6 +19,6 @@ export default defineConfig({
         ? []
         : [`vp check --fix ${filtered.map((file) => JSON.stringify(file)).join(" ")}`];
     },
-    "!(pnpm-lock).{json,md,yml,yaml}": "vp fmt",
+    "!(bun).lock": "vp fmt",
   },
 });

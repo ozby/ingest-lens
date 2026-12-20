@@ -9,7 +9,7 @@
   "scripts": {
     "lint": "wp lint",
     "check-types": "wp typecheck",
-    "test": "vitest run --config vitest.config.ts"
+    "test": "wp test"
   },
   "dependencies": {
     "@repo/lab-core": "workspace:*",

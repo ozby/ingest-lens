@@ -26,7 +26,7 @@ const CLAIM = "`wp e2e --help` succeeds in this repo and the command accepts a `
 function findRepoRoot(startDir: string): string {
   let dir = startDir;
   while (dirname(dir) !== dir) {
-    if (existsSync(join(dir, "pnpm-workspace.yaml"))) return dir;
+    if (existsSync(join(dir, "bun.lock"))) return dir;
     dir = dirname(dir);
   }
   throw new Error(`Could not locate repo root from ${startDir}`);
