@@ -26,9 +26,9 @@ describe("global wp contract", () => {
     );
   });
 
-  it("keeps the generated OpenCode plugin surface on global @webpresso/opencode-plugin", () => {
-    const opencodeConfig = readJson<{ plugin?: string[] }>("opencode.json");
-    expect(opencodeConfig.plugin).toContain("@webpresso/opencode-plugin");
+  it("loads the global Webpresso plugin in OpenCode", () => {
+    const opencodeConfig = readJson<{ plugins: string[] }>("opencode.json");
+    expect(opencodeConfig.plugins).toContain("@webpresso/plugin-opencode");
   });
 
   it("keeps contributor-facing entrypoints on the global wp surface", () => {

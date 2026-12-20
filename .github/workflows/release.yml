@@ -24,7 +24,7 @@ jobs:
       packages: write
       id-token: write
       checks: read
-    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
     with:
       wp_version: "0.0.27"
       wp_auth: none
@@ -57,7 +57,7 @@ jobs:
       packages: read
       id-token: write
       checks: read
-    uses: webpresso/github-actions/.github/workflows/cloudflare-production.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/cloudflare-production.yml@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
     with:
       wp_version: "0.0.27"
       wp_auth: none

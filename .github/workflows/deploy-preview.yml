@@ -83,7 +83,7 @@ jobs:
       # permissions block REPLACES defaults, so omitting it fails the entire
       # caller at startup before any job is scheduled.
       checks: read
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: deploy
@@ -131,7 +131,7 @@ jobs:
     concurrency:
       group: ingest-lens-preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: destroy
