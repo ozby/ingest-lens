@@ -10,7 +10,7 @@
     "lint": "wp lint",
     "check-types": "wp typecheck",
     "mutation": "wp test --mutation",
-    "test": "vitest run --config vitest.config.ts"
+    "test": "wp test"
   },
   "dependencies": {
     "drizzle-orm": "catalog:workers"

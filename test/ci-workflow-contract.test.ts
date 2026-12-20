@@ -11,17 +11,17 @@ const workflowFiles = readdirSync(workflowsDirectory, { withFileTypes: true })
 const workflow = readFileSync(join(workflowsDirectory, "ci.yml"), "utf8");
 const expectedPreviewCallerSha = "2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b";
 
-test("CI workflow exposes wp-check as the branch-protection-facing gate", () => {
+void test("CI workflow exposes wp-check as the branch-protection-facing gate", () => {
   assert.match(workflow, /\n  wp-check:\n/u);
   assert.match(workflow, /name:\s*wp-check/u);
   assert.doesNotMatch(workflow, /\n  check:\n/u);
 });
 
-test("CI skips mutation for generated Version Packages merges", () => {
+void test("CI skips mutation for generated Version Packages merges", () => {
   assert.match(workflow, /!startsWith\(github\.event\.head_commit\.message, 'Version Packages'\)/u);
 });
 
-test("every workflow rejects retired agent-kit installs and mutable setup refs", () => {
+void test("every workflow rejects retired agent-kit installs and mutable setup refs", () => {
   for (const workflowFile of workflowFiles) {
     const contents = readFileSync(workflowFile, "utf8");
 
@@ -39,7 +39,7 @@ test("every workflow rejects retired agent-kit installs and mutable setup refs",
   }
 });
 
-test("wp is installed from the shared action on the public app-releases version line", () => {
+void test("wp is installed from the shared action on the public app-releases version line", () => {
   for (const workflowFile of workflowFiles) {
     const contents = readFileSync(workflowFile, "utf8");
 
@@ -57,7 +57,7 @@ test("wp is installed from the shared action on the public app-releases version 
   }
 });
 
-test("wp installs the package root so on-disk assets resolve", () => {
+void test("wp installs the package root so on-disk assets resolve", () => {
   for (const workflowFile of workflowFiles) {
     const contents = readFileSync(workflowFile, "utf8");
 
@@ -76,7 +76,7 @@ test("wp installs the package root so on-disk assets resolve", () => {
   }
 });
 
-test("CI uses setup-owned Webpresso tooling without legacy local setup helpers", () => {
+void test("CI uses setup-owned Webpresso tooling without legacy local setup helpers", () => {
   assert.match(
     workflow,
     /uses:\s*webpresso\/github-actions\/\.github\/actions\/setup-wp@[0-9a-f]{40}/u,
@@ -89,7 +89,7 @@ test("CI uses setup-owned Webpresso tooling without legacy local setup helpers",
   assert.match(workflow, /uses:\s*voidzero-dev\/setup-vp@[0-9a-f]{40}/u);
 });
 
-test("CI preview deploy caller grants OIDC permissions and uses preview profile token", () => {
+void test("CI preview deploy caller grants OIDC permissions and uses preview profile token", () => {
   const deployPreviewJob = workflow.match(/\n  deploy-preview:[\s\S]*$/u)?.[0] ?? "";
 
   assert.match(
@@ -110,7 +110,7 @@ test("CI preview deploy caller grants OIDC permissions and uses preview profile 
   assert.doesNotMatch(deployPreviewJob, new RegExp("cloudflare_" + "api_token:", "u"));
 });
 
-test("release automation skips heavy PR and merge validations outside the release lane", () => {
+void test("release automation skips heavy PR and merge validations outside the release lane", () => {
   // The e2e job now lives inside ci.yml (needs: [wp-check]) instead of a
   // standalone e2e.yml, so a superseded push cancels the whole workflow run
   // (including e2e) via ci.yml's existing workflow-level concurrency group

@@ -3,46 +3,12 @@ import {
   type SpawnSyncOptionsWithStringEncoding,
   type SpawnSyncReturns,
 } from "node:child_process";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { findE2eRepoRoot } from "../src/repo-root";
+import { findE2eRepoRoot } from "#repo-root";
 
-export const repoRoot = findE2eRepoRoot(fileURLToPath(import.meta.url));
+export const repoRoot = findE2eRepoRoot(import.meta.url);
 
 export interface CommandResult extends SpawnSyncReturns<string> {
   combinedOutput: string;
-}
-
-function resolveBunCommand(
-  args: readonly string[],
-  cwd: string | URL,
-): { command: string; args: string[] } {
-  const cwdPath = typeof cwd === "string" ? cwd : fileURLToPath(cwd);
-  if (args[0] === "exec" && args[1] === "vitest") {
-    return {
-      command: path.join(cwdPath, "node_modules/.bin/vitest"),
-      args: args.slice(2),
-    };
-  }
-
-  if (args[0] === "exec" && args[1] === "playwright") {
-    return {
-      command: path.join(cwdPath, "node_modules/.bin/playwright"),
-      args: args.slice(2),
-    };
-  }
-
-  if (args[0] === "run") {
-    return {
-      command: "bun",
-      args: ["run", ...args.slice(1)],
-    };
-  }
-
-  return {
-    command: "bun",
-    args: ["run", ...args],
-  };
 }
 
 export function runCommand(
@@ -50,15 +16,11 @@ export function runCommand(
   args: readonly string[],
   options: Omit<SpawnSyncOptionsWithStringEncoding, "encoding"> = {},
 ): CommandResult {
-  const cwd = options.cwd ?? repoRoot;
-  const resolved = resolveBunCommand(args, cwd);
-
-  const result = spawnSync(resolved.command, resolved.args, {
-    cwd,
-    env: process.env,
+  const result = spawnSync(command, args, {
     encoding: "utf8",
     maxBuffer: 10 * 1024 * 1024,
     ...options,
+    cwd: options.cwd ?? repoRoot,
   });
 
   return {

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "check-types": "wp typecheck",
-    "test": "vitest run --config vitest.config.ts"
+    "test": "wp test"
   },
   "devDependencies": {
     "@types/node": "catalog:",
