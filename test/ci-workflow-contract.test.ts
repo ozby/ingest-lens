@@ -9,7 +9,7 @@ const workflowFiles = readdirSync(workflowsDirectory, { withFileTypes: true })
   .map((entry) => join(workflowsDirectory, entry.name))
   .sort();
 const workflow = readFileSync(join(workflowsDirectory, "ci.yml"), "utf8");
-const expectedPreviewCallerSha = "2de1dae83d418c14741b430ae37523629032ce1d";
+const expectedPreviewCallerSha = "30366624733edb404e3ad364f70723a0dcc27af2";
 
 test("CI workflow exposes wp-check as the branch-protection-facing gate", () => {
   assert.match(workflow, /\n  wp-check:\n/u);
