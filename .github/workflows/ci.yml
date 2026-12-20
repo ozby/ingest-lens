@@ -120,7 +120,7 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
+      - uses: webpresso/github-actions/.github/actions/setup-wp@30366624733edb404e3ad364f70723a0dcc27af2
         with:
           version: "0.0.27"
           auth: none
@@ -162,7 +162,7 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
+      - uses: webpresso/github-actions/.github/actions/setup-wp@30366624733edb404e3ad364f70723a0dcc27af2
         with:
           version: "0.0.27"
           auth: none
@@ -267,7 +267,7 @@ jobs:
           node-version: "24.16.0"
           cache: true
           run-install: false
-      - uses: webpresso/github-actions/.github/actions/setup-wp@2de1dae83d418c14741b430ae37523629032ce1d
+      - uses: webpresso/github-actions/.github/actions/setup-wp@30366624733edb404e3ad364f70723a0dcc27af2
         with:
           version: "0.0.27"
           auth: none
@@ -305,7 +305,7 @@ jobs:
     concurrency:
       group: ingest-lens-preview-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@2de1dae83d418c14741b430ae37523629032ce1d
+    uses: webpresso/github-actions/.github/workflows/cloudflare-preview.yml@30366624733edb404e3ad364f70723a0dcc27af2
     with:
       lane: preview_pr_${{ github.event.pull_request.number }}
       mode: deploy
