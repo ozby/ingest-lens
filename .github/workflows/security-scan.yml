@@ -108,7 +108,7 @@ jobs:
           run-install: false
       - uses: webpresso/github-actions/.github/actions/setup-wp@2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b
         with:
-          version: "0.0.27"
+          version: "0.0.32"
           auth: none
           package-root: true
       - name: Check workflow action pins

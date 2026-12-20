@@ -145,24 +145,13 @@ run("pulumi", "up", "--yes", "--stack", stack);
 run("bun", join(infraRoot, "src", "deploy", "sync-wrangler-ids.ts"), stack);
 
 // ── Wrangler deploy ─────────────────────────────────────────────────
-run(
-  "bun",
-  "--cwd",
-  join(repoRoot, "apps", "workers"),
-  "run",
-  "wrangler",
-  "deploy",
-  "--env",
-  wranglerEnv,
-);
+const workers = ["run", "--cwd", join(repoRoot, "apps", "workers"), "wrangler"];
+run("bun", ...workers, "deploy", "--env", wranglerEnv);
 if (runtimeEnv.WEBHOOK_SIGNING_SECRET) {
   runWithInput(
     "bun",
     runtimeEnv.WEBHOOK_SIGNING_SECRET,
-    "--cwd",
-    join(repoRoot, "apps", "workers"),
-    "run",
-    "wrangler",
+    ...workers,
     "secret",
     "put",
     "WEBHOOK_SIGNING_SECRET",
@@ -170,14 +159,6 @@ if (runtimeEnv.WEBHOOK_SIGNING_SECRET) {
     wranglerEnv,
   );
 }
-run("bun", "run", "--filter", "client", `build:${clientBuildMode}`);
-run(
-  "bun",
-  "--cwd",
-  join(repoRoot, "apps", "client"),
-  "run",
-  "wrangler",
-  "deploy",
-  "--env",
-  wranglerEnv,
-);
+const client = ["run", "--cwd", join(repoRoot, "apps", "client")];
+run("bun", ...client, `build:${clientBuildMode}`);
+run("bun", ...client, "wrangler", "deploy", "--env", wranglerEnv);

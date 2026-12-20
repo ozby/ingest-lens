@@ -87,7 +87,7 @@ jobs:
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: deploy
-      wp_version: "0.0.27"
+      wp_version: "0.0.32"
       wp_auth: none
       install_command: |
         vp install --frozen-lockfile
@@ -97,7 +97,7 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        # Keep deploy-preview aligned with ci.yml (`vp check`) until strict wp 0.0.27 lint backlog (1,156 findings) is resolved (#108).
+        # Keep deploy-preview aligned with ci.yml (`vp check`) until the strict lint backlog is resolved (#108).
         vp check
         vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
         vp run test
@@ -135,7 +135,7 @@ jobs:
     with:
       lane: ${{ needs.resolve.outputs.lane }}
       mode: destroy
-      wp_version: "0.0.27"
+      wp_version: "0.0.32"
       wp_auth: none
       install_command: |
         vp install --frozen-lockfile

@@ -6,24 +6,24 @@
     "dist"
   ],
   "type": "module",
-  "main": "./dist/es/index.js",
-  "module": "./dist/es/index.js",
-  "types": "./dist/es/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/es/index.d.ts",
-        "default": "./dist/es/index.js"
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
       },
       "require": {
-        "types": "./dist/cjs/index.d.cts",
-        "default": "./dist/cjs/index.cjs"
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
       }
     }
   },
   "scripts": {
-    "build": "bunchee",
-    "dev": "bunchee --watch",
+    "build": "vp pack --no-config --format esm,cjs --no-fixed-extension --dts --tsconfig tsconfig.build.json src/index.ts",
+    "dev": "vp run build --watch",
     "lint": "wp lint",
     "check-types": "wp typecheck",
     "test": "wp test",
@@ -32,7 +32,6 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@webpresso/app-config": "catalog:",
-    "bunchee": "catalog:",
     "typescript": "catalog:tooling"
   }
 }

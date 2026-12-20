@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -82,6 +82,7 @@ void test("CI uses setup-owned Webpresso tooling without legacy local setup help
     /uses:\s*webpresso\/github-actions\/\.github\/actions\/setup-wp@[0-9a-f]{40}/u,
   );
   assert.match(workflow, /uses: oven-sh\/setup-bun@[0-9a-f]{40}/u);
+  assert.match(workflow, /vp install --frozen-lockfile\n +- run: bun audit --audit-level=low\n/u);
   assert.doesNotMatch(workflow, /name:\s*Expose wp alias from Vite Plus/u);
   assert.doesNotMatch(workflow, /ln -sf "\$\{vp_bin\}" "\$\{RUNNER_TEMP\}\/webpresso-bin\/wp"/u);
   assert.match(workflow, /wp typecheck/u);

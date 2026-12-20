@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 
 test("harness gate suite manifest declares deterministic held-in and held-out suites", () => {
