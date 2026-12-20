@@ -4,5 +4,5 @@ node_modules/
 **/.turbo/
 **/.generated/
 **/generated/
-pnpm-lock.yaml
+bun.lock
 .playwright-mcp/

@@ -32,7 +32,7 @@ for (const [name, value] of forwardedVars) {
   args.push("--var", `${name}:${value}`);
 }
 
-const child = spawn("pnpm", args, {
+const child = spawn("bun", ["x", "wrangler", ...args.slice(1)], {
   cwd: process.cwd(),
   stdio: "inherit",
   env: process.env,

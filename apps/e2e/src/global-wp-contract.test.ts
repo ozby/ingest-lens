@@ -21,7 +21,7 @@ describe("global wp contract", () => {
     expect(packageJson.scripts?.["setup:agent"]).toBe("wp setup");
     expect(packageJson.scripts?.postinstall).toBeUndefined();
     expect(JSON.stringify(packageJson.scripts ?? {})).not.toContain("run-webpresso-cli");
-    expect(readFileSync(resolve(REPO_ROOT, "pnpm-workspace.yaml"), "utf8")).not.toContain(
+    expect(readFileSync(resolve(REPO_ROOT, "package.json"), "utf8")).not.toContain(
       '"@webpresso/agent-kit"',
     );
   });

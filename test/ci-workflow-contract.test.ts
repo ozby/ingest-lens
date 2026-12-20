@@ -87,7 +87,6 @@ test("CI uses setup-owned Webpresso tooling without legacy local setup helpers",
   assert.match(workflow, /wp typecheck/u);
   assert.doesNotMatch(workflow, new RegExp("setup-" + "webpresso-toolchain", "u"));
   assert.match(workflow, /uses:\s*voidzero-dev\/setup-vp@[0-9a-f]{40}/u);
-  assert.doesNotMatch(workflow, new RegExp("corepack prepare " + "pnpm@10\\.33\\.0", "u"));
 });
 
 test("CI preview deploy caller grants OIDC permissions and uses preview profile token", () => {

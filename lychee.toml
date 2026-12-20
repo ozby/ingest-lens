@@ -57,7 +57,7 @@ exclude_path = [
   ".turbo",
   ".next",
   ".playwright-mcp",
-  "pnpm-lock.yaml",
+  "bun.lock",
 ]
 
 # Base URL for relative links

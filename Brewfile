@@ -7,7 +7,6 @@ brew "node"           # pinned via .nvmrc; use fnm or nvm to activate
 brew "bun"            # script runner for local wrappers and unified agent-surface tooling
 
 # --- Package management ---
-brew "pnpm"           # repo uses pnpm@9.15.2 (corepack-pinned via packageManager field)
 
 # --- Secrets ---
 brew "dopplerhq/cli/doppler"  # all secrets managed via Doppler — no .env files

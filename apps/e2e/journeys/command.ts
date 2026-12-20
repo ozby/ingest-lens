@@ -13,7 +13,7 @@ export interface CommandResult extends SpawnSyncReturns<string> {
   combinedOutput: string;
 }
 
-function resolvePnpmCommand(
+function resolveBunCommand(
   args: readonly string[],
   cwd: string | URL,
 ): { command: string; args: string[] } {
@@ -51,8 +51,7 @@ export function runCommand(
   options: Omit<SpawnSyncOptionsWithStringEncoding, "encoding"> = {},
 ): CommandResult {
   const cwd = options.cwd ?? repoRoot;
-  const resolved =
-    command === "pnpm" ? resolvePnpmCommand(args, cwd) : { command, args: [...args] };
+  const resolved = resolveBunCommand(args, cwd);
 
   const result = spawnSync(resolved.command, resolved.args, {
     cwd,

@@ -24,7 +24,7 @@ describe("repo-local e2e runner contract", () => {
       "utf8",
     );
 
-    expect(bundleJourney).not.toContain('runCommand("pnpm", ["client:bundle:check"]');
+    expect(bundleJourney).not.toContain('runCommand("bun", ["client:bundle:check"]');
     expect(bundleJourney).not.toContain("client:bundle:check");
   });
 });

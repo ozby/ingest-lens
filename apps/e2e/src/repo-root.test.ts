@@ -14,7 +14,7 @@ describe("e2e repo root helpers", () => {
   it("finds the ingest-lens repo root from the e2e script module location", () => {
     const repoRoot = findE2eRepoRoot(new URL("../scripts/e2e-with-neon.ts", import.meta.url).href);
 
-    expect(existsSync(resolve(repoRoot, "pnpm-workspace.yaml"))).toBe(true);
+    expect(existsSync(resolve(repoRoot, "bun.lock"))).toBe(true);
     expect(existsSync(resolve(repoRoot, "package.json"))).toBe(true);
   });
 
