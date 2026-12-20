@@ -133,8 +133,8 @@ jobs:
       - run: vp install --frozen-lockfile
       - run: bun audit --audit-level=low
       - run: vp check
-      - name: Typecheck workspace packages via wp typecheck
-        run: vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
+      - name: Typecheck root contracts and workspace packages
+        run: vp run check-types
       - name: Run wp audit guardrails
         continue-on-error: true
         run: wp audit guardrails
@@ -325,7 +325,7 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
+        vp run check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-preview.ts --lane preview-pr-${{ github.event.pull_request.number }}

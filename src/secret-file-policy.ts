@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, type Dirent } from "node:fs";
 import { join, relative } from "node:path";
 
 export function isSkippedSecretScanDirectory(name: string): boolean {
@@ -14,7 +14,7 @@ export function collectForbiddenSecretFiles(root: string): string[] {
   const forbidden: string[] = [];
 
   function walk(dir: string): void {
-    let entries: ReturnType<typeof readdirSync>;
+    let entries: Dirent<string>[];
     try {
       entries = readdirSync(dir, { withFileTypes: true });
     } catch {

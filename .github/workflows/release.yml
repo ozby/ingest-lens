@@ -69,7 +69,7 @@ jobs:
         fi
       verify_command: |
         vp run verify:secrets
-        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
+        vp run check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-production.ts --release-version "${RELEASE_VERSION}"

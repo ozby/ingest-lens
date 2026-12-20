@@ -99,7 +99,7 @@ jobs:
         vp run verify:secrets
         # Keep deploy-preview aligned with ci.yml (`vp check`) until the strict lint backlog is resolved (#108).
         vp check
-        vp run --filter "./apps/**" --filter "./infra" --filter "./packages/**" check-types
+        vp run check-types
         vp run test
         wp audit cloudflare-deploy-contract
       deploy_command: bun infra/src/deploy/deploy-preview.ts --lane ${{ needs.resolve.outputs.dashed_lane }}
