@@ -153,13 +153,11 @@ function maybeSimulateReconnect(
 }
 
 export class PostgresDirectNotifyPath implements ScenarioRunner {
-  private readonly ctx: ScenarioContext;
   private readonly workloadSize: number;
   private readonly simulateReconnect: boolean;
   private readonly pgUrl: string;
 
-  constructor(ctx: ScenarioContext, opts: DirectNotifyPathOptions = {}) {
-    this.ctx = ctx;
+  constructor(_ctx: ScenarioContext, opts: DirectNotifyPathOptions = {}) {
     this.workloadSize = opts.workloadSize ?? 1000;
     this.simulateReconnect = opts.simulateReconnect ?? true;
     this.pgUrl = opts.pgUrl ?? "postgres://localhost:5432/lab";
