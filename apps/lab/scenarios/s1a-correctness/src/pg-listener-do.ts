@@ -72,7 +72,6 @@ export class PgListenerDO {
   private connection: PgDirectConnection | null = null;
   private stats: ListenerStats | null = null;
   private records: ListenerMessage[] = [];
-  private reconnectSimulated = false;
 
   constructor(state: DurableObjectState) {
     this.state = state;
@@ -119,7 +118,11 @@ export class PgListenerDO {
     return Response.json({ ok: true });
   }
 
-  private async start(sessionId: string, pgUrl: string, simulateReconnect: boolean): Promise<void> {
+  private async start(
+    sessionId: string,
+    pgUrl: string,
+    _simulateReconnect: boolean,
+  ): Promise<void> {
     this.stats = {
       sessionId,
       received: 0,
@@ -127,7 +130,6 @@ export class PgListenerDO {
       reconnects: 0,
     };
     this.records = [];
-    this.reconnectSimulated = simulateReconnect;
 
     await this.openConnection(sessionId, pgUrl);
     await this.persist();
@@ -173,13 +175,12 @@ export class PgListenerDO {
       });
     });
 
-    this.connection.onError((err) => {
+    this.connection.onError((_err) => {
       if (this.stats) {
         this.stats.reconnects++;
         this.stats.disconnectedAt = new Date("2026-01-01").toISOString();
       }
       // Auto-reconnect would happen here in production
-      void err;
     });
 
     try {
